@@ -429,5 +429,41 @@
       consultingHeroActions.insertBefore(servicesCta,consultingHeroActions.firstChild);
     }
   </script>
+<style>
+  #consulting-contact{background:#fff!important;color:#171615}
+  #consulting-contact .contact-eyebrow,#consulting-contact .contact-intro>p:not(.contact-eyebrow),#consulting-contact .contact-form-head span,#consulting-contact .contact-field label,#consulting-contact .contact-note{color:#68615e}
+  #consulting-contact .contact-intro h2,#consulting-contact .contact-form-head h3{color:#171615}
+  #consulting-contact .contact-form{border-color:#ded9d4;background:#f7f4ef;color:#171615}
+  #consulting-contact .contact-form-head{border-bottom-color:#ded9d4}
+  #consulting-contact .contact-form-head span,#consulting-contact .contact-field label{color:#68615e}
+  #consulting-contact .contact-form-head h3{color:#171615}
+  #consulting-contact .contact-field input,#consulting-contact .contact-field select,#consulting-contact .contact-field textarea{border-color:#ded9d4;background:#fff;color:#171615}
+</style>
+<style>
+  #consulting-contact,#consulting-contact h2,#consulting-contact .contact-eyebrow,#consulting-contact .contact-intro>p:not(.contact-eyebrow),#consulting-contact .contact-form-head span,#consulting-contact .contact-form-head h3,#consulting-contact .contact-field label,#consulting-contact .contact-field input,#consulting-contact .contact-field select,#consulting-contact .contact-field textarea,#consulting-contact .contact-note{color:#000!important}
+</style>
+<style>#consulting-contact .contact-submit{background:#000!important;color:#fff!important}#consulting-contact .contact-submit span{background:#fff!important;color:#000!important}</style>
+<script>
+  const consultingSocialLinks={
+    Instagram:'https://www.instagram.com/thearceni/',
+    YouTube:'https://www.youtube.com/@thearceni',
+    LinkedIn:'https://www.linkedin.com/company/thearceni/'
+  };
+  Object.entries(consultingSocialLinks).forEach(([name,url])=>{
+    document.querySelectorAll(`a[aria-label*="${name}"],a[title="${name}"]`).forEach((link)=>link.href=url);
+  });
+</script>
+<style>
+@media (min-width:801px) and (max-width:1100px){
+  .consulting-hero{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:calc(100svh - 76px)!important;padding:clamp(80px,10vw,140px) max(24px,calc((100% - var(--max))/2)) clamp(54px,7vw,90px)!important}
+  .consulting-hero-content{width:100%!important;max-width:none!important}
+  .consulting-hero h1{max-width:8ch!important;font-size:clamp(58px,9vw,126px)!important;line-height:.8!important;letter-spacing:-.1em!important}
+  .consulting-hero .hero-bottom{grid-template-columns:minmax(150px,.7fr) minmax(280px,1.3fr) minmax(190px,1fr)!important;align-items:center!important;gap:clamp(24px,4vw,64px)!important;margin-top:clamp(42px,7vw,90px)!important;padding-top:20px!important}
+  .consulting-hero .hero-label{grid-column:1!important;grid-row:1!important;max-width:180px!important;margin:0!important}
+  .consulting-hero .hero-copy{grid-column:2!important;grid-row:1!important;max-width:480px!important;margin:0!important}
+  .consulting-hero .hero-actions{grid-column:3!important;grid-row:1!important;display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;width:100%!important;margin:0!important;justify-content:initial!important}
+  .consulting-hero .hero-actions .button{flex:1 1 0!important;min-width:0!important}
+}
+</style>
 </body>
 </html>
