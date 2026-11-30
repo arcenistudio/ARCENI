@@ -1051,17 +1051,23 @@
   .bball-footer{display:flex!important;justify-content:space-between;gap:20px;padding:26px max(24px,calc((100% - var(--max))/2));border-top:1px solid var(--line);background:#000!important;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
   .bball-footer-brand,.bball-footer-column,.bball-footer-newsletter{display:none!important}
   .bball-footer-bottom{display:flex!important;align-items:center;justify-content:space-between;gap:20px;width:100%;margin:0;padding:0;border:0}
-  .bball-footer-back{color:inherit;text-decoration:none;white-space:nowrap}
+  .bball-footer-links{display:flex;align-items:center;justify-content:center;gap:18px;order:1}
+  .bball-footer-links a{color:inherit;text-decoration:none;white-space:nowrap}
+  .bball-footer-links a:hover{text-decoration:underline;text-underline-offset:4px}
+  .bball-footer-back{order:2;color:inherit;text-decoration:none;white-space:nowrap}
+  .bball-footer-bottom>span:first-child{order:3}
+  .bball-footer-bottom>span:nth-child(2){order:4}
   .bball-footer-back span{display:inline-block;margin-left:6px;transition:transform .2s ease}
   .bball-footer-back:hover span{transform:translate(3px,-3px)}
-  @media(max-width:520px){.bball-footer{padding:22px 24px}.bball-footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
+  @media(max-width:700px){.bball-footer-bottom{flex-wrap:wrap}.bball-footer-links{order:1;width:100%;justify-content:flex-start}.bball-footer-back{order:2}.bball-footer-bottom>span:first-child{order:3;margin-left:auto}.bball-footer-bottom>span:nth-child(2){order:4}}
+  @media(max-width:520px){.bball-footer{padding:22px 24px}.bball-footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}.bball-footer-links{order:1;width:auto;justify-content:flex-start}.bball-footer-back{order:2}.bball-footer-bottom>span:first-child{order:3;margin-left:0}.bball-footer-bottom>span:nth-child(2){order:4}}
 </style>
 <script>
   document.querySelector('.site-chrome-footer')?.remove();
   const basketballBottomFooter=document.querySelector('.bball-footer');
   if(basketballBottomFooter){
     basketballBottomFooter.setAttribute('aria-label','ARCENI footer');
-    basketballBottomFooter.innerHTML='<div class="bball-footer-bottom"><span>© 2026 ARCENI</span><span>Nairobi · Kenya · Global</span><a class="bball-footer-back" href="index.html#home">BACK TO HOME <span aria-hidden="true">↗</span></a></div>';
+    basketballBottomFooter.innerHTML='<div class="bball-footer-bottom"><nav class="bball-footer-links" aria-label="ARCENI pages"><a href="consulting.html">Consulting</a><a href="basketball.html">Basketball</a><a href="collective.html">Collective</a></nav><a class="bball-footer-back" href="index.html#home">BACK TO HOME <span aria-hidden="true">↗</span></a><span>© 2026 ARCENI</span><span>Nairobi · Kenya · Global</span></div>';
   }
   const basketballPathwaysSection=document.querySelector('.bball-pathways');
   const basketballApproachSection=document.querySelector('#bball-approach');
