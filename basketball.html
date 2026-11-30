@@ -271,6 +271,9 @@
   </style>
   <style>
     .bball-gallery{position:relative;padding:clamp(64px,9vw,120px) max(20px,calc((100% - var(--max)) / 2))}
+    .bball-gallery-heading{display:block;margin-bottom:clamp(28px,4vw,52px)}
+    .bball-gallery-title{margin:0;font-size:clamp(34px,5vw,64px);font-weight:750;line-height:.9;letter-spacing:-.1em}
+    .bball-gallery-subtitle{max-width:48ch;margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
     .bball-gallery-item{height:clamp(473px,57.2vw,811px)!important}
     .bball-gallery-controls{position:absolute;z-index:5;right:max(20px,calc((100% - var(--max)) / 2));bottom:calc(clamp(64px,9vw,120px) + 18px);left:max(20px,calc((100% - var(--max)) / 2));justify-content:center;margin:0;transform:none;pointer-events:none}
     .bball-gallery-controls button{pointer-events:auto;box-shadow:0 8px 20px rgba(23,22,21,.18)}
@@ -280,6 +283,29 @@
     .bball-gallery-caption{position:absolute;right:24px;bottom:20px;z-index:2;max-width:32ch;color:#fff;font-size:11px;font-weight:500;letter-spacing:.02em;line-height:1.45;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.7);pointer-events:none}
     @media(max-width:700px){.bball-gallery-item{height:clamp(507px,131.3vw,811px)!important}.bball-gallery-controls{right:20px;left:20px}.bball-gallery-caption{right:16px;bottom:16px;max-width:26ch;font-size:10px}}
   </style>
+  <style>
+    .bball-pathways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);padding:clamp(48px,7vw,88px) max(20px,calc((100% - var(--max))/2)) clamp(18px,3vw,36px);background:#f4f1ee}
+    .bball-pathways-heading{grid-column:1/-1;margin:0 0 clamp(10px,1vw,18px)}
+    .bball-pathways-title{margin:0;font-size:clamp(34px,5vw,64px);font-weight:750;line-height:.9;letter-spacing:-.1em}
+    .bball-pathways-subtitle{max-width:48ch;margin:16px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+    .bball-pathway{position:relative;isolation:isolate;display:flex;min-height:clamp(504px,74.4vh,816px);align-items:flex-end;overflow:hidden;padding:clamp(28px,4vw,54px);border:0;color:#f4f1ee;text-decoration:none}
+    .bball-pathway:before{position:absolute;z-index:-2;inset:0;background-position:center;background-size:cover;content:"";filter:saturate(.72);transition:transform .7s ease,filter .4s ease}
+    .bball-pathway:after{position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(23,22,21,.92),rgba(23,22,21,.08) 76%);content:"";transition:opacity .4s ease}
+    .bball-pathway--development:before{background-image:url('images/Basketball/IMG_5089-Lisa-Development.JPG')}
+    .bball-pathway--performance:before{background-image:url('images/Basketball/basketball-action-IMG_3167.JPG')}
+    .bball-pathway:hover:before,.bball-pathway:focus-visible:before{filter:saturate(1);transform:scale(1.04)}
+    .bball-pathway:hover:after,.bball-pathway:focus-visible:after{opacity:.72}
+    .bball-pathway-number{display:none}
+    .bball-pathway-copy{position:relative;z-index:1;max-width:28ch}
+    .bball-pathway h2{margin:0;font-size:clamp(28px,3.85vw,53px);font-weight:750;line-height:.9;letter-spacing:-.1em;white-space:nowrap}
+    .bball-pathway p{margin:20px 0 0;color:rgba(244,241,238,.78);font-size:14px;line-height:1.65}
+    .bball-pathway-arrow{position:absolute;right:clamp(28px,4vw,54px);bottom:clamp(28px,4vw,54px);z-index:1;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(244,241,238,.62);font-size:18px;transition:background .2s ease,color .2s ease,transform .2s ease}
+    .bball-pathway:hover .bball-pathway-arrow,.bball-pathway:focus-visible .bball-pathway-arrow{background:#f4f1ee;color:#171615;transform:translate(3px,-3px)}
+    @media(max-width:700px){.bball-pathways{grid-template-columns:1fr;gap:12px;padding:48px 0 12px}.bball-pathways-heading{padding:0 20px}.bball-pathways-title{font-size:clamp(34px,11vw,52px)}.bball-pathway{min-height:468px;padding:28px 20px 40px}.bball-pathway-number{top:28px;left:20px}.bball-pathway-arrow{right:20px;bottom:28px}.bball-pathway h2{font-size:clamp(24px,7.3vw,42px)}}
+  </style>
+<style>
+  #bball-contact{background:#f4f1ee!important;color:#171615}
+</style>
 </head>
 <body>
   <div class="bball-preloader" role="status" aria-label="Loading ARCENI Basketball"><img class="bball-preloader-logo" src="images/arceni-basketball-landscape.jpg" alt="ARCENI Basketball"></div>
@@ -290,10 +316,26 @@
       <p class="bball-eyebrow">Train with Purpose</p>
       <h1 class="bball-title" id="bball-title"><span>BASKETBALL</span></h1>
       <div class="bball-bottom">
-        <p class="bball-label">Player development<br>Consulting Services</p>
+        <p class="bball-label">Player Development<br>Player Performance</p>
         <p class="bball-copy">Build strong fundamentals, sharpen your overall game and bring character, discipline, teamwork and grit on and off the court.</p>
         <a class="bball-cta" href="#bball-approach">What We Do <span aria-hidden="true">↗</span></a>
       </div>
+    </section>
+    <section class="bball-pathways" aria-label="Basketball pathways">
+      <header class="bball-pathways-heading">
+        <h2 class="bball-pathways-title">Programs.</h2>
+        <p class="bball-pathways-subtitle">Choose the pathway that meets you where you are and moves you toward your next level.</p>
+      </header>
+      <a class="bball-pathway bball-pathway--development" href="#bball-approach">
+        <span class="bball-pathway-number">01 · Development</span>
+        <div class="bball-pathway-copy"><h2>Development.</h2><p>Strengthen fundamentals, confidence and decision-making through focused, player-centered coaching.</p></div>
+        <span class="bball-pathway-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="bball-pathway bball-pathway--performance" href="#bball-contact">
+        <span class="bball-pathway-number">02 · Performance</span>
+        <div class="bball-pathway-copy"><h2>Performance.</h2><p>Turn preparation into performance with sharper habits, competitive awareness and support built around your goals.</p></div>
+        <span class="bball-pathway-arrow" aria-hidden="true">↗</span>
+      </a>
     </section>
     <section class="bball-coach" aria-labelledby="bball-coach-title">
       <img class="bball-coach-photo" src="images/Basketball/The Coach.png" alt="ARCENI Basketball coach holding a basketball" loading="lazy">
@@ -314,9 +356,12 @@
       <figure class="bball-intro-media"><img src="images/Basketball/The Coach.png" alt="ARCENI basketball coach holding a basketball" loading="lazy"><figcaption>Meet Coach ALMAS (AL)</figcaption></figure>
     </section>
     <section class="bball-gallery" aria-label="Basketball photo gallery">
+      <header class="bball-gallery-heading">
+        <h2 class="bball-gallery-title">The Gallery.</h2>
+        <p class="bball-gallery-subtitle">A closer look at the focused practice, shared effort and purposeful progress behind every session.</p>
+      </header>
       <div class="bball-gallery-viewport"><div class="bball-gallery-grid">
         <a class="bball-gallery-item" href="basketball.html#basketball-contact-form"><img src="images/Basketball/IMG_2199.JPG" alt="ARCENI Basketball coach guiding a player during shooting practice" loading="lazy"></a>
-        <a class="bball-gallery-item" href="basketball.html#basketball-contact-form"><img src="images/Basketball/basketball-action-IMG_3167.JPG" alt="Basketball player in action during training" loading="lazy"></a>
         <a class="bball-gallery-item" href="basketball.html#basketball-contact-form"><img src="images/Basketball/IMG_5051.JPG" alt="ARCENI Basketball coach working with a player on court" loading="lazy"></a>
         <a class="bball-gallery-item" href="basketball.html#basketball-contact-form"><img src="images/Basketball/IMG_4640.JPG" alt="Two ARCENI Basketball players talking together outside after training" loading="lazy"></a>
         <a class="bball-gallery-item" href="basketball.html#basketball-contact-form"><img src="images/Basketball/faq-training-IMG_6604.JPG" alt="ARCENI Basketball players training on court" loading="lazy"></a>
@@ -333,7 +378,7 @@
       <img class="bball-instagram-photo" src="images/Basketball/IMG_8206.JPG" alt="ARCENI Basketball coach walking across the court with a basketball" loading="lazy">
     </section>
     <section class="bball-contact" id="bball-contact" aria-labelledby="bball-contact-title">
-      <div class="bball-contact-intro"><p class="bball-contact-eyebrow">Start your development journey</p><h2 id="bball-contact-title">Let’s grow <span class="title-accent">your</span> game.</h2><p>Tell us about your player-development goals, team needs or basketball program. We’ll help you find a practical next step on and off the court.</p><div class="bball-contact-links"><a href="#bball-contact">Player development <span>↗</span></a><a href="#bball-contact">Team &amp; organization support <span>↗</span></a><a href="#bball-contact">Program inquiry <span>↗</span></a></div></div>
+      <div class="bball-contact-intro"><p class="bball-contact-eyebrow">Contact / Work With Us</p><h2 id="bball-contact-title">Let’s grow <span class="title-accent">your</span> game.</h2><p>Tell us about your player-development goals, team needs or basketball program. We’ll help you find a practical next step on and off the court.</p><div class="bball-contact-links"><a href="#bball-contact">Player development <span>↗</span></a><a href="#bball-contact">Team &amp; organization support <span>↗</span></a><a href="#bball-contact">Program inquiry <span>↗</span></a></div></div>
       <form class="bball-contact-form" action="https://formspree.io/f/xpppdveo" method="POST"><div class="bball-contact-form-head"><span>ARCENI Basketball · Client inquiry</span></div><div class="bball-contact-field wide"><label for="bball-inquiry-type">I’m reaching out as</label><select id="bball-inquiry-type" name="inquiry_type" required><option value="">Choose one</option><option>Player</option><option>Parent or guardian</option><option>Coach</option><option>Team or organization</option><option>General inquiry</option></select></div><div class="bball-contact-field"><label for="bball-inquiry-name">Your name</label><input id="bball-inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div><div class="bball-contact-field"><label for="bball-inquiry-email">Email address</label><input id="bball-inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div><div class="bball-contact-field"><label for="bball-inquiry-phone">Phone number</label><input id="bball-inquiry-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></div><div class="bball-contact-field"><label for="bball-inquiry-location">Location</label><input id="bball-inquiry-location" name="location" type="text" autocomplete="address-level2" placeholder="City / country"></div><div class="bball-contact-field wide"><label for="bball-inquiry-message">Tell us about your goals</label><textarea id="bball-inquiry-message" name="message" placeholder="What kind of player development or team support are you looking for?"></textarea></div><button class="bball-contact-submit" type="submit">Send an inquiry <span aria-hidden="true">↗</span></button><p class="bball-contact-note">Your inquiry will be sent securely to ARCENI. We’ll respond as soon as possible.</p></form>
     </section>
     <section class="bball-faq" id="bball-faq" aria-labelledby="bball-faq-title"><div class="bball-faq-heading"><p class="bball-contact-eyebrow">Player development FAQ</p><h2 id="bball-faq-title">Questions?</h2><p>Everything starts with understanding the player, the team and the outcome you want to build.</p></div><div class="bball-faq-list"><details class="bball-faq-item" open><summary><span>Who is ARCENI Basketball for?</span><span class="bball-faq-icon" aria-hidden="true"></span></summary><div class="bball-faq-answer">Players, parents, coaches and teams looking for practical development rooted in fundamentals, character, discipline, teamwork and grit.</div></details><details class="bball-faq-item"><summary><span>What does a session focus on?</span><span class="bball-faq-icon" aria-hidden="true"></span></summary><div class="bball-faq-answer">Sessions are shaped around the player’s goals and may include skill development, decision-making, movement, confidence, game application and competitive habits.</div></details><details class="bball-faq-item"><summary><span>Can teams train with ARCENI?</span><span class="bball-faq-icon" aria-hidden="true"></span></summary><div class="bball-faq-answer">Yes. Team engagements can support shared standards, communication, systems, leadership and a stronger development culture on and off the court.</div></details><details class="bball-faq-item"><summary><span>How do I join a program?</span><span class="bball-faq-icon" aria-hidden="true"></span></summary><div class="bball-faq-answer">Use the contact form to share your goals, experience and location. We will help identify the right next step and available pathway.</div></details></div></section>
@@ -395,7 +440,7 @@
     if(basketballNav)basketballNav.innerHTML='<a class="bball-brand" href="index.html#home" aria-label="ARCENI home">ARCENI<sup>®</sup></a><nav class="bball-nav-links" aria-label="Main navigation"><a href="index.html#programs">Programs</a><a class="bball-nav-cta" href="contact.html">Register Now ↗</a></nav>';
   </script>
   <script src="site-nav.js"></script>
-  <script>const basketballContactTitle=document.querySelector('#bball-contact-title');if(basketballContactTitle)basketballContactTitle.textContent='Let’s grow your game.';</script>
+  <script>const basketballContactTitle=document.querySelector('#bball-contact-title');if(basketballContactTitle)basketballContactTitle.textContent='Start Your Journey';</script>
   <script>
     const basketballApproach=document.querySelector('#bball-approach');
     const basketballImpact=document.querySelector('#bball-impact');
@@ -427,7 +472,7 @@
   </script>
   <script>
     const basketballContactHeading=document.querySelector('#bball-contact-title');
-    if(basketballContactHeading)basketballContactHeading.innerHTML='Let’s grow <span class="title-accent">your</span> game.';
+    if(basketballContactHeading)basketballContactHeading.innerHTML='Start <span class="title-accent">your</span> Journey.';
   </script>
   <style>
     .bball-instagram-photo{display:block;width:100%;max-height:620px;aspect-ratio:4/3;object-fit:cover;object-position:center;border:1px solid var(--line)}
@@ -589,7 +634,7 @@
       const basketballApproachBenefits=document.createElement('ul');
       basketballApproachBenefits.className='bball-approach-benefits';
       basketballApproachBenefits.setAttribute('aria-label','Basketball program details');
-      basketballApproachBenefits.innerHTML='<li><small>For Who</small><p>Players · Teams · Organizations</p></li><li><small>Services</small><p>Player Development · Consulting</p></li><li><small>Approach</small><p>Player Centered · Collaborative</p></li><li><small>Enrollment</small><p>Open</p></li>';
+      basketballApproachBenefits.innerHTML='<li><small>For Who</small><p>Players · Teams · Organizations</p></li><li><small>Services</small><p>Development · Performance</p></li><li><small>Approach</small><p>Player Centered · Collaborative</p></li><li><small>Enrollment</small><p>Open</p></li>';
       const basketballApproachFooter=document.createElement('div');
       basketballApproachFooter.className='bball-approach-footer';
       const basketballApproachMetrics=document.createElement('div');
@@ -599,7 +644,7 @@
       basketballApproachFooter.append(basketballDisclaimer,basketballApproachCta);
       basketballApproachCopy.insertBefore(basketballApproachBenefits,basketballApproachCopy.querySelector('.bball-coach-impact'));
       basketballApproachCopy.insertBefore(basketballApproachMetrics,basketballApproachBenefits.nextSibling);
-      document.querySelector('.bball-intro')?.append(basketballApproachFooter);
+      document.querySelector('.bball-pathways')?.append(basketballApproachFooter);
     }
   </script>
   <script src="site-menu.js"></script>
@@ -987,6 +1032,20 @@
   Object.entries(basketballSocialLinks).forEach(([name,url])=>{
     document.querySelectorAll(`a[aria-label*="${name}"],a[title="${name}"]`).forEach((link)=>link.href=url);
   });
+</script>
+<style>
+  #bball-contact{background:#f4f1ee!important}
+  @media(max-width:700px){
+    .bball-pathways .bball-approach-footer{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:100%;margin-top:24px;padding:20px;border-top:1px solid var(--line)}
+    .bball-pathways .bball-intro-disclaimer{max-width:none;font-size:12px;line-height:1.65}
+    .bball-pathways .bball-approach-cta{display:flex;width:100%;min-width:0;justify-content:space-between;margin-top:0}
+  }
+</style>
+<script>
+  document.querySelector('.site-chrome-footer')?.remove();
+  const basketballPathwaysSection=document.querySelector('.bball-pathways');
+  const basketballApproachSection=document.querySelector('#bball-approach');
+  if(basketballPathwaysSection && basketballApproachSection) basketballApproachSection.insertAdjacentElement('afterend',basketballPathwaysSection);
 </script>
 </body>
 </html>
