@@ -1048,9 +1048,21 @@
     .bball-pathways .bball-intro-disclaimer{max-width:none;font-size:12px;line-height:1.65}
     .bball-pathways .bball-approach-cta{display:flex;width:100%;min-width:0;justify-content:space-between;margin-top:0}
   }
+  .bball-footer{display:flex!important;justify-content:space-between;gap:20px;padding:26px max(24px,calc((100% - var(--max))/2));border-top:1px solid var(--line);background:#000!important;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .bball-footer-brand,.bball-footer-column,.bball-footer-newsletter{display:none!important}
+  .bball-footer-bottom{display:flex!important;align-items:center;justify-content:space-between;gap:20px;width:100%;margin:0;padding:0;border:0}
+  .bball-footer-back{color:inherit;text-decoration:none;white-space:nowrap}
+  .bball-footer-back span{display:inline-block;margin-left:6px;transition:transform .2s ease}
+  .bball-footer-back:hover span{transform:translate(3px,-3px)}
+  @media(max-width:520px){.bball-footer{padding:22px 24px}.bball-footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
 </style>
 <script>
   document.querySelector('.site-chrome-footer')?.remove();
+  const basketballBottomFooter=document.querySelector('.bball-footer');
+  if(basketballBottomFooter){
+    basketballBottomFooter.setAttribute('aria-label','ARCENI footer');
+    basketballBottomFooter.innerHTML='<div class="bball-footer-bottom"><span>© 2026 ARCENI</span><span>Nairobi · Kenya · Global</span><a class="bball-footer-back" href="index.html#home">BACK TO HOME <span aria-hidden="true">↗</span></a></div>';
+  }
   const basketballPathwaysSection=document.querySelector('.bball-pathways');
   const basketballApproachSection=document.querySelector('#bball-approach');
   if(basketballPathwaysSection && basketballApproachSection) basketballApproachSection.insertAdjacentElement('afterend',basketballPathwaysSection);
