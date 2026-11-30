@@ -321,7 +321,7 @@
         <a class="bball-cta" href="#bball-approach">What We Do <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <section class="bball-pathways" aria-label="Basketball pathways">
+    <section class="bball-pathways" id="bball-programs" aria-label="Basketball pathways">
       <header class="bball-pathways-heading">
         <h2 class="bball-pathways-title">Programs.</h2>
         <p class="bball-pathways-subtitle">Choose the pathway that meets you where you are and moves you toward your next level.</p>
@@ -424,7 +424,7 @@
     }
   </script>
   <script>
-    document.querySelector('.bball-hero .bball-cta')?.setAttribute('href','#bball-approach');
+    document.querySelector('.bball-hero .bball-cta')?.setAttribute('href','#bball-programs');
     document.querySelector('.bball-intro-link')?.setAttribute('href','#bball-contact');
     const approachTitle=document.querySelector('.bball-intro-heading h2');
     if(approachTitle)approachTitle.innerHTML='Development <span>is personal</span>';
@@ -582,7 +582,7 @@
     if(basketballHeroCta){
       const basketballHeroActions=document.createElement('div');
       basketballHeroActions.className='bball-actions';
-      basketballHeroActions.innerHTML='<a class="bball-cta bball-cta-secondary" href="#bball-approach">Meet the Coach <span aria-hidden="true">↗</span></a><a class="bball-cta" href="#bball-contact">Book a Session <span aria-hidden="true">↗</span></a>';
+      basketballHeroActions.innerHTML='<a class="bball-cta bball-cta-secondary" href="#bball-approach">Meet the Coach <span aria-hidden="true">↗</span></a><a class="bball-cta" href="#bball-programs">Join a Program <span aria-hidden="true">↗</span></a>';
       basketballHeroCta.replaceWith(basketballHeroActions);
     }
   </script>
