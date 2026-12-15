@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact ARCENI about consulting, basketball and collective development.">
+  <title>Contact | ARCENI</title>
+  <style>
+    :root {
+      --black: #050505;
+      --paper: #f4f1ee;
+      --muted: #b9b4b1;
+      --line: rgba(244, 241, 238, .25);
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--black); scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; color: var(--paper); background: var(--black); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .contact-nav,
+    .contact-main,
+    .contact-footer { width: min(calc(100% - 72px), var(--max)); margin: 0 auto; }
+
+    .contact-nav { display: flex; min-height: 80px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .contact-wordmark { font-size: 18px; font-weight: 400; letter-spacing: .18em; }
+    .contact-nav-cta { padding: 11px 14px; border: 1px solid rgba(244, 241, 238, .72); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+    .contact-nav-cta:hover, .contact-nav-cta:focus-visible { color: var(--black); background: var(--paper); }
+
+    .contact-main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 8vw, 120px); padding: clamp(92px, 13vw, 170px) 0 clamp(100px, 14vw, 180px); }
+    .contact-intro-eyebrow { margin: 0 0 22px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .contact-intro h1 { max-width: 8ch; margin: 0; font-size: clamp(58px, 9vw, 126px); line-height: .83; letter-spacing: -.1em; }
+    .contact-intro h1 span { color: var(--muted); }
+    .contact-intro p { max-width: 38ch; margin: 30px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+    .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; align-content: start; }
+    .contact-field { display: grid; gap: 8px; }
+    .contact-field.wide { grid-column: 1 / -1; }
+    .contact-field label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea { width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); outline: none; color: var(--paper); background: transparent; font: inherit; font-size: 15px; }
+    .contact-field select { min-height: 44px; cursor: pointer; }
+    .contact-field select option { color: #111; background: #fff; }
+    .contact-field textarea { min-height: 128px; resize: vertical; }
+    .contact-field input:focus, .contact-field select:focus, .contact-field textarea:focus { border-color: var(--paper); }
+    .contact-submit { grid-column: 1 / -1; justify-self: end; margin-top: 10px; padding: 14px 18px; border: 1px solid var(--paper); color: var(--black); background: var(--paper); cursor: pointer; font: inherit; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: color .2s ease, background .2s ease; }
+    .contact-submit:hover, .contact-submit:focus-visible { color: var(--paper); background: var(--black); }
+
+    .contact-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 34px 0 24px; border-top: 1px solid var(--line); }
+    .contact-footer strong { display: block; font-size: 18px; font-weight: 400; letter-spacing: .18em; }
+    .contact-footer small { color: rgba(244, 241, 238, .62); font-size: 10px; letter-spacing: .08em; }
+
+    @media (max-width: 800px) {
+      .contact-nav, .contact-main, .contact-footer { width: calc(100% - 40px); }
+      .contact-nav { min-height: 72px; }
+      .contact-main { grid-template-columns: 1fr; gap: 64px; padding: 72px 0 100px; }
+      .contact-intro h1 { font-size: clamp(58px, 17vw, 92px); }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-field.wide, .contact-submit { grid-column: auto; }
+      .contact-submit { justify-self: start; }
+      .contact-footer { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="contact-nav" aria-label="ARCENI navigation">
+    <a class="contact-wordmark" href="index.html" aria-label="ARCENI home">ARCENI<sup>®</sup></a>
+    <a class="contact-nav-cta" href="index.html">Back to ARCENI ↗</a>
+  </header>
+
+  <main class="contact-main">
+    <section class="contact-intro" aria-labelledby="contact-title">
+      <p class="contact-intro-eyebrow">Let's Connect</p>
+      <h1 id="contact-title">Contact.</span></h1>
+      <p>Tell us where you are, what you are working toward and how ARCENI can help move the idea, player or organization forward.</p>
+    </section>
+
+    <form class="contact-form" action="https://formspree.io/f/xpppdveo" method="POST">
+      <div class="contact-field">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="contact-field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="contact-field">
+        <label for="contact-role">I am a</label>
+        <select id="contact-role" name="role" required>
+          <option value="">Choose one</option>
+          <option value="player">Player</option>
+          <option value="coach">Coach</option>
+          <option value="team">Team</option>
+          <option value="organization">Organization</option>
+          <option value="consulting-client">Consulting client</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-location">Location</label>
+        <input id="contact-location" name="location" type="text" autocomplete="address-level2" placeholder="City / country">
+      </div>
+      <div class="contact-field wide">
+        <label for="contact-focus">I’m interested in</label>
+        <select id="contact-focus" name="focus" required>
+          <option value="">Choose one</option>
+          <option value="consulting">Consulting</option>
+          <option value="basketball-development">Basketball development</option>
+          <option value="basketball-performance">Basketball performance</option>
+          <option value="collective">Collective programs</option>
+        </select>
+      </div>
+      <div class="contact-field wide">
+        <label for="contact-message">How can we help?</label>
+        <textarea id="contact-message" name="message" required></textarea>
+      </div>
+      <button class="contact-submit" type="submit">Send message ↗</button>
+    </form>
+  </main>
+
+  <footer class="contact-footer" aria-label="ARCENI copyright">
+    <a href="index.html" aria-label="ARCENI home"><strong>ARCENI</strong></a>
+    <small>© 2026 ARCENI · Nairobi · Kenya</small>
+  </footer>
+</body>
+</html>
