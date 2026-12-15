@@ -114,9 +114,9 @@
       position: absolute;
       z-index: -2;
       inset: 0;
-      background: url("images/Basketball/Slytherin.jpg") center / cover;
+      background: url("images/Basketball/IMG_5089.JPG") center 58% / cover;
       content: "";
-      filter: brightness(.58) saturate(.72);
+      filter: brightness(.9) saturate(.92);
       transform: scale(1.01);
     }
 
@@ -124,7 +124,7 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .18) 72%), linear-gradient(0deg, rgba(0, 0, 0, .86), transparent 70%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, .52), rgba(0, 0, 0, .08) 72%), linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 70%);
       content: "";
     }
 
@@ -164,7 +164,7 @@
     .bball-hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: flex-start;
       gap: 12px;
       margin-top: 0;
     }
@@ -301,7 +301,7 @@
     .bball-intro-content h1 {
       max-width: none;
       margin: 0 0 28px;
-      color: var(--paper);
+      color: var(--muted);
       font-size: clamp(42px, 6vw, 82px);
       line-height: .86;
       letter-spacing: -.1em;
@@ -309,6 +309,8 @@
       text-transform: none;
       white-space: normal;
     }
+
+    .bball-intro-content h1 span { color: var(--muted); }
 
     .bball-intro-copy {
       display: flex;
@@ -412,14 +414,52 @@
       padding: clamp(56px, 8vw, 112px) 0;
     }
 
+    .bball-impact-photo {
+      width: 100vw;
+      height: clamp(420px, 72vh, 900px);
+      margin-left: calc(50% - 50vw);
+      overflow: hidden;
+    }
+
+    .bball-impact-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+    }
+
+    @media (min-width: 761px) {
+      .bball-impact-photo {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+      }
+      .bball-impact-photo img { object-position: center; }
+    }
+
     .bball-programs-heading {
-      grid-column: 1 / -1;
+      grid-column: 1;
       max-width: 58ch;
       margin-bottom: 8px;
     }
 
+    .bball-programs .bball-hero-impact {
+      grid-column: 2;
+      align-self: center;
+      justify-self: end;
+      width: min(100%, 48ch);
+      margin-bottom: 8px;
+    }
+
+    .bball-programs .bball-impact-stat strong,
+    .bball-programs .bball-impact-stat span {
+      color: var(--muted);
+    }
+
     .bball-programs-heading h2 {
       margin: 0;
+      color: var(--muted);
       font-size: clamp(42px, 6vw, 82px);
       line-height: .86;
       letter-spacing: -.1em;
@@ -478,9 +518,9 @@
       position: absolute;
       z-index: -2;
       inset: 0;
-      background: url("images/Basketball/IMG_5089-Lisa-Development.JPG") center / cover;
+      background: url("images/Basketball/IMG_5051.JPG") center / cover;
       content: "";
-      filter: brightness(.62) saturate(.78);
+      filter: brightness(.84) saturate(.92);
       transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .5s ease;
     }
 
@@ -488,13 +528,13 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, .16), rgba(0, 0, 0, .86));
+      background: linear-gradient(180deg, rgba(0, 0, 0, .04), rgba(0, 0, 0, .68));
       content: "";
     }
 
     .bball-development-panel:hover::before,
     .bball-development-panel:focus-visible::before {
-      filter: brightness(.78) saturate(1);
+      filter: brightness(.94) saturate(1.04);
       transform: scale(1.045);
     }
 
@@ -518,6 +558,7 @@
     .bball-development-content h2 {
       max-width: 14ch;
       margin: 0;
+      color: var(--muted);
       font-size: clamp(27px, 3.4vw, 50px);
       line-height: .84;
       letter-spacing: -.11em;
@@ -531,8 +572,36 @@
       line-height: 1.6;
     }
 
+    .bball-panel-cta {
+      position: absolute;
+      right: clamp(28px, 4vw, 56px);
+      bottom: clamp(28px, 4vw, 56px);
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--paper);
+      color: var(--paper);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .bball-panel-cta:hover,
+    .bball-panel-cta:focus-visible {
+      color: var(--black);
+      background: var(--paper);
+    }
+
     .bball-performance-panel::before {
       background-image: url("images/Basketball/basketball-action-IMG_3167.JPG");
+      background-position: center 64%;
     }
 
     .bball-registration {
@@ -548,6 +617,7 @@
     .bball-registration-heading h2 {
       max-width: none;
       margin: 0 0 22px;
+      color: var(--muted);
       font-size: clamp(42px, 6vw, 82px);
       line-height: .86;
       letter-spacing: -.1em;
@@ -726,90 +796,13 @@
       color: var(--muted);
     }
 
-    .bball-gallery {
-      order: 5;
-      padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--max)) / 2));
-      border-top: 1px solid var(--line);
-      background: var(--black);
-    }
-
-    .bball-gallery-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 28px;
-      margin-bottom: clamp(28px, 5vw, 52px);
-    }
-
     .bball-registration { order: 6; }
-
-    .bball-gallery-heading h2 {
-      max-width: 9ch;
-      margin: 0;
-      font-size: clamp(42px, 6vw, 76px);
-      line-height: .86;
-      letter-spacing: -.1em;
-      text-transform: uppercase;
-    }
-
-    .bball-gallery-heading p {
-      max-width: 36ch;
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      text-align: right;
-    }
-
-    .bball-gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-auto-rows: clamp(130px, 14vw, 210px);
-      gap: 10px;
-    }
-
-    .bball-gallery-item {
-      position: relative;
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      background: #191817;
-    }
-
-    .bball-gallery-item:first-child {
-      grid-column: span 7;
-      grid-row: span 2;
-    }
-
-    .bball-gallery-item:nth-child(2) { grid-column: span 5; }
-    .bball-gallery-item:nth-child(3),
-    .bball-gallery-item:nth-child(4),
-    .bball-gallery-item:nth-child(5) { grid-column: span 4; }
-
-    .bball-gallery-item img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(.78);
-      transition: transform .55s ease, filter .4s ease;
-    }
-
-    .bball-gallery-item:hover img,
-    .bball-gallery-item:focus-visible img {
-      filter: saturate(1);
-      transform: scale(1.05);
-    }
-
-    .bball-gallery-item::after {
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(244, 241, 238, .18);
-      content: "";
-      pointer-events: none;
-    }
-
     @media (max-width: 760px) {
+      .bball-hero::before {
+        background-size: auto 100%;
+        background-position: 68% center;
+      }
+
       .bball-hero-nav {
         width: calc(100% - 40px);
         padding: 20px 0;
@@ -817,7 +810,7 @@
 
       .bball-hero h1 {
         max-width: 100%;
-        font-size: clamp(48px, 17vw, 78px);
+        font-size: clamp(42px, 14vw, 72px);
         line-height: .88;
         letter-spacing: -.09em;
         white-space: nowrap;
@@ -851,6 +844,13 @@
         width: calc(100% - 40px);
         padding: 56px 0 80px;
       }
+      .bball-programs-heading,
+      .bball-programs .bball-hero-impact {
+        grid-column: 1;
+      }
+      .bball-programs .bball-hero-impact {
+        justify-self: start;
+      }
       .bball-programs-footer {
         align-items: flex-start;
         flex-direction: column;
@@ -861,27 +861,6 @@
         width: calc(100% - 40px);
       }
 
-      .bball-gallery { padding: 64px 20px; }
-      .bball-gallery-heading { display: block; }
-      .bball-gallery-heading p {
-        margin-top: 18px;
-        text-align: left;
-      }
-      .bball-gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: clamp(150px, 34vw, 240px);
-      }
-      .bball-gallery-item:first-child {
-        grid-column: span 2;
-        grid-row: span 1;
-      }
-      .bball-gallery-item:nth-child(2),
-      .bball-gallery-item:nth-child(3),
-      .bball-gallery-item:nth-child(4),
-      .bball-gallery-item:nth-child(5) {
-        grid-column: span 1;
-        grid-row: span 1;
-      }
     }
 
     .bball-details {
@@ -917,12 +896,16 @@
     }
 
     @media (max-width: 760px) {
+      .bball-impact-photo img { object-position: 68% center; }
+      .bball-impact-photo--training img { object-position: 35% center; }
+      .bball-performance-panel::before { background-position: 28% center; }
+
       .bball-hero {
         min-height: 78vh;
         padding: 76px 20px 42px;
       }
 
-      .bball-hero h1 { font-size: clamp(52px, 16vw, 86px); }
+      .bball-hero h1 { font-size: clamp(42px, 14vw, 72px); }
       .bball-hero-lower { display: block; }
       .bball-hero-actions { align-items: stretch; flex-direction: column; margin-top: 30px; }
       .bball-hero-cta { width: 100%; }
@@ -964,80 +947,6 @@
       .bball-registration-submit { grid-column: auto; }
     }
   </style>
-  <style>
-    .bball-gallery-viewport {
-      overflow: hidden;
-    }
-
-    .bball-gallery-grid {
-      display: flex;
-      gap: 10px;
-      transition: transform .65s cubic-bezier(.2, .7, .2, 1);
-      will-change: transform;
-    }
-
-    .bball-gallery-item,
-    .bball-gallery-item:first-child,
-    .bball-gallery-item:nth-child(2),
-    .bball-gallery-item:nth-child(3),
-    .bball-gallery-item:nth-child(4),
-    .bball-gallery-item:nth-child(5) {
-      flex: 0 0 100%;
-      width: 100%;
-      height: clamp(364px, 44vw, 624px);
-      grid-column: auto;
-      grid-row: auto;
-    }
-
-    .bball-gallery-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .bball-gallery-controls button {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border: 1px solid rgba(244, 241, 238, .7);
-      color: var(--paper);
-      background: transparent;
-      cursor: pointer;
-      font: 18px Arial, sans-serif;
-      transition: background .2s ease, color .2s ease;
-    }
-
-    .bball-gallery-controls button:hover,
-    .bball-gallery-controls button:focus-visible {
-      color: var(--black);
-      background: var(--paper);
-    }
-
-    .bball-gallery-count {
-      min-width: 54px;
-      color: var(--muted);
-      font-size: 10px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: .12em;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      .bball-gallery-item,
-      .bball-gallery-item:first-child,
-      .bball-gallery-item:nth-child(2),
-      .bball-gallery-item:nth-child(3),
-      .bball-gallery-item:nth-child(4),
-      .bball-gallery-item:nth-child(5) {
-        height: clamp(300px, 78vw, 480px);
-      }
-
-      .bball-gallery-controls { justify-content: center; }
-    }
-  </style>
 </head>
 <body>
   <main>
@@ -1049,20 +958,6 @@
         <h1 id="bball-hero-title">Basketball</h1>
         <p class="bball-hero-description">Build strong fundamentals, sharpen your overall game and bring character, discipline, teamwork and grit on and off the court.</p>
         <div class="bball-hero-lower">
-          <div class="bball-hero-impact" aria-label="ARCENI Basketball impact">
-            <div class="bball-impact-stat">
-              <strong>12+</strong>
-              <span>Years Experience</span>
-            </div>
-            <div class="bball-impact-stat">
-              <strong>500+</strong>
-              <span>Players Impacted</span>
-            </div>
-            <div class="bball-impact-stat">
-              <strong>10+</strong>
-              <span>Teams Impacted</span>
-            </div>
-          </div>
           <div class="bball-hero-actions">
             <a class="bball-hero-cta" href="#bball-approach">Meet the coach ↗</a>
             <a class="bball-hero-cta secondary" href="#bball-programs">Join a program ↗</a>
@@ -1080,10 +975,10 @@
 
       <div class="bball-intro-content">
         <p class="bball-intro-eyebrow">The ARCENI approach</p>
-        <h1>Development is Personal</h1>
+        <h1>Development is <span>Personal</span></h1>
 
         <div class="bball-intro-copy">
-          <p>My philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody character, discipline, teamwork and grit. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
+          <p>Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody character, discipline, teamwork and grit. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
 
           <div class="bball-details" aria-label="ARCENI Basketball program details">
             <div class="bball-detail">
@@ -1103,37 +998,56 @@
               <span class="bball-detail-value">Open</span>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
+    <section class="bball-impact-photo" aria-label="Basketball shooting practice">
+      <img src="images/Basketball/IMG_2199.JPG" alt="A coach watching a player take a jump shot on an outdoor court">
+    </section>
+
     <section class="bball-programs" id="bball-programs" aria-label="ARCENI programs">
     <div class="bball-programs-heading">
-      <h2>Programs.</h2>
-      <p>Focused pathways for players who want to build stronger fundamentals, sharper performance and lasting confidence.</p>
+      <h2>Our Impact.</h2>
+      <p>Through the years, we’ve helped players improve, supported teams in building strong cultures, grow and perform both on and off the court.</p>
     </div>
 
-    <a class="bball-development-panel" href="basketball.html#bball-approach" aria-label="Explore ARCENI Development">
+    <div class="bball-hero-impact" aria-label="ARCENI Basketball impact">
+      <div class="bball-impact-stat">
+        <strong>12+</strong>
+        <span>Years Experience</span>
+      </div>
+      <div class="bball-impact-stat">
+        <strong>500+</strong>
+        <span>Players Impacted</span>
+      </div>
+      <div class="bball-impact-stat">
+        <strong>10+</strong>
+        <span>Teams Impacted</span>
+      </div>
+    </div>
+
+    <div class="bball-development-panel">
       <div class="bball-development-content">
         <span class="bball-development-kicker">Develop With Purpose</span>
         <h2>Development</h2>
         <p>Focused, player-centered coaching that strengthens fundamentals, confidence and decision-making for the next level.</p>
+        <a class="bball-panel-cta" href="#player-registration" aria-label="Register interest">↗</a>
       </div>
-    </a>
+    </div>
 
-    <a class="bball-development-panel bball-performance-panel" href="#player-registration" aria-label="Explore ARCENI Performance">
+    <div class="bball-development-panel bball-performance-panel">
       <div class="bball-development-content">
         <span class="bball-development-kicker">Perform With Purpose</span>
         <h2>Performance</h2>
         <p>Translate preparation into confident game performance through sharper habits, competitive awareness and purposeful support.</p>
+        <a class="bball-panel-cta" href="#player-registration" aria-label="Register interest">↗</a>
       </div>
-    </a>
-
-    <div class="bball-programs-footer">
-      <p>Every session is shaped around the player, with progress built through consistent practice, honest feedback and purposeful support.</p>
-      <a href="#player-registration">Book a Session ↗</a>
     </div>
+    </section>
+
+    <section class="bball-impact-photo bball-impact-photo--training" aria-label="Basketball training session">
+      <img src="images/Basketball/faq-training-IMG_6604.JPG" alt="A basketball coach leading players through footwork drills on an outdoor court">
     </section>
 
     <section class="bball-registration" id="player-registration" aria-labelledby="player-registration-title">
@@ -1186,33 +1100,6 @@
       </form>
     </section>
 
-    <section class="bball-gallery" aria-label="ARCENI Basketball gallery">
-      <div class="bball-gallery-viewport">
-        <div class="bball-gallery-grid">
-        <a class="bball-gallery-item" href="#player-registration" aria-label="Register player interest">
-          <img src="images/Basketball/IMG_2199.JPG" alt="ARCENI Basketball coach guiding a player during shooting practice" loading="lazy">
-        </a>
-        <a class="bball-gallery-item" href="#player-registration" aria-label="Register player interest">
-          <img src="images/Basketball/IMG_5051.JPG" alt="ARCENI Basketball coach working with a player on court" loading="lazy">
-        </a>
-        <a class="bball-gallery-item" href="#player-registration" aria-label="Register player interest">
-          <img src="images/Basketball/IMG_4640.JPG" alt="ARCENI Basketball players talking together after training" loading="lazy">
-        </a>
-        <a class="bball-gallery-item" href="#player-registration" aria-label="Register player interest">
-          <img src="images/Basketball/faq-training-IMG_6604.JPG" alt="ARCENI Basketball players training on court" loading="lazy">
-        </a>
-        <a class="bball-gallery-item" href="#player-registration" aria-label="Register player interest">
-          <img src="images/Basketball/IMG_8206.JPG" alt="ARCENI Basketball coach walking across the court" loading="lazy">
-        </a>
-        </div>
-      </div>
-      <div class="bball-gallery-controls" aria-label="Gallery controls">
-        <button type="button" class="bball-gallery-prev" aria-label="Previous gallery image">←</button>
-        <span class="bball-gallery-count" aria-live="polite">01 / 05</span>
-        <button type="button" class="bball-gallery-next" aria-label="Next gallery image">→</button>
-      </div>
-    </section>
-
     <!--
       <header class="bball-pathways-heading">
         <h2 class="bball-pathways-title">Programs.</h2>
@@ -1243,41 +1130,6 @@
       <p class="bball-footer-meta">© 2026 ARCENI · Nairobi · Kenya</p>
     </footer>
   </main>
-  <script>
-    (() => {
-      const gallery = document.querySelector('.bball-gallery');
-      const viewport = gallery && gallery.querySelector('.bball-gallery-viewport');
-      const track = gallery && gallery.querySelector('.bball-gallery-grid');
-      const slides = gallery ? Array.from(gallery.querySelectorAll('.bball-gallery-item')) : [];
-      const previous = gallery && gallery.querySelector('.bball-gallery-prev');
-      const next = gallery && gallery.querySelector('.bball-gallery-next');
-      const count = gallery && gallery.querySelector('.bball-gallery-count');
-      let current = 0;
-
-      if (!gallery || !viewport || !track || !slides.length) return;
-
-      const render = () => {
-        const slideWidth = viewport.getBoundingClientRect().width;
-        track.style.transform = 'translateX(-' + (current * (slideWidth + 10)) + 'px)';
-        if (count) {
-          count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-        }
-      };
-
-      previous && previous.addEventListener('click', () => {
-        current = (current - 1 + slides.length) % slides.length;
-        render();
-      });
-
-      next && next.addEventListener('click', () => {
-        current = (current + 1) % slides.length;
-        render();
-      });
-
-      window.addEventListener('resize', render);
-      render();
-    })();
-  </script>
   <script>
     document.querySelector('.bball-hero-wordmark')?.setAttribute('href', 'index.html');
     const scrollButton = document.querySelector('.bball-scroll-button');
