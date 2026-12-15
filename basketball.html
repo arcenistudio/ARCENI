@@ -641,6 +641,10 @@
       background: var(--paper);
     }
 
+    .bball-development-panel { cursor: pointer; }
+    .bball-development-panel:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; }
+    .bball-panel-cta { display: none; }
+
     .bball-performance-panel::before {
       background-image: url("images/Basketball/IMG_3167.JPG");
       background-position: 58% center;
@@ -1021,7 +1025,7 @@
         <h1>Development is <span>Personal</span></h1>
 
         <div class="bball-intro-copy">
-          <p>Arceni Basketball provides personalized training, holistic development and leadership to gain a competititve edge. Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody <strong>character, discipline, teamwork and grit</strong>. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
+          <p>Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody <strong>character, discipline, teamwork and grit</strong>. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
 
           <div class="bball-details" aria-label="ARCENI Basketball program details">
             <div class="bball-detail">
@@ -1061,7 +1065,7 @@
       <h2>Programs.</h2>
     </div>
 
-    <div class="bball-development-panel">
+    <div class="bball-development-panel" role="link" tabindex="0" aria-label="Register for Development">
       <div class="bball-development-content">
         <span class="bball-development-kicker">Develop With Purpose</span>
         <h2>Development</h2>
@@ -1070,7 +1074,7 @@
       </div>
     </div>
 
-    <div class="bball-development-panel bball-performance-panel">
+    <div class="bball-development-panel bball-performance-panel" role="link" tabindex="0" aria-label="Register for Performance">
       <div class="bball-development-content">
         <span class="bball-development-kicker">Perform With Purpose</span>
         <h2>Performance</h2>
@@ -1181,6 +1185,18 @@
     if (basketballNav && !basketballNav.querySelector('.bball-nav-cta')) {
       basketballNav.insertAdjacentHTML('beforeend', '<a class="bball-nav-cta" href="#player-registration">Register interest ↗</a>');
     }
+  </script>
+  <script>
+    document.querySelectorAll('.bball-development-panel').forEach((panel) => {
+      const goToRegistration = () => { window.location.hash = 'player-registration'; };
+      panel.addEventListener('click', goToRegistration);
+      panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          goToRegistration();
+        }
+      });
+    });
   </script>
 </body>
 </html>
