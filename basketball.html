@@ -581,8 +581,23 @@
     }
 
     .bball-development-content {
-      position: static;
+      position: relative;
+      z-index: 1;
       max-width: 58ch;
+    }
+
+    .bball-panel-index {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: clamp(16px, 4vw, 58px);
+      color: rgba(247, 244, 239, .16);
+      font-size: clamp(180px, 30vw, 440px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.12em;
+      pointer-events: none;
+      transform: translateY(-50%);
     }
 
     .bball-development-kicker {
@@ -1066,8 +1081,8 @@
     </div>
 
     <div class="bball-development-panel" role="link" tabindex="0" aria-label="Register for Development">
+      <span class="bball-panel-index" aria-hidden="true">I</span>
       <div class="bball-development-content">
-        <span class="bball-development-kicker">Develop With Purpose</span>
         <h2>Development</h2>
         <p>Focused, player-centered coaching that strengthens fundamentals, confidence and decision-making for the next level.</p>
         <a class="bball-panel-cta" href="#player-registration" aria-label="Register interest">↗</a>
@@ -1075,8 +1090,8 @@
     </div>
 
     <div class="bball-development-panel bball-performance-panel" role="link" tabindex="0" aria-label="Register for Performance">
+      <span class="bball-panel-index" aria-hidden="true">II</span>
       <div class="bball-development-content">
-        <span class="bball-development-kicker">Perform With Purpose</span>
         <h2>Performance</h2>
         <p>Build game-ready habits, sharpen decision-making under pressure and perform with confidence when it matters most.</p>
         <a class="bball-panel-cta" href="#player-registration" aria-label="Register interest">↗</a>
