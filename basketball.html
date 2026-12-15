@@ -273,6 +273,7 @@
     }
 
     .bball-intro-media {
+      position: relative;
       min-height: 0;
       aspect-ratio: 1 / 1;
       margin: 0;
@@ -289,6 +290,19 @@
       filter: grayscale(.16) contrast(1.04);
     }
 
+    .bball-intro-media figcaption {
+      position: absolute;
+      right: clamp(18px, 3vw, 32px);
+      bottom: clamp(18px, 3vw, 32px);
+      left: clamp(18px, 3vw, 32px);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .8);
+    }
+
     .bball-intro-eyebrow {
       margin: 0 0 22px;
       color: var(--muted);
@@ -301,7 +315,7 @@
     .bball-intro-content h1 {
       max-width: none;
       margin: 0 0 28px;
-      color: var(--muted);
+      color: #fff;
       font-size: clamp(42px, 6vw, 82px);
       line-height: .86;
       letter-spacing: -.1em;
@@ -356,6 +370,34 @@
       line-height: 1.35;
       text-transform: uppercase;
       letter-spacing: .08em;
+    }
+
+    .bball-metrics-section { width: 100%; overflow: hidden; padding: clamp(28px, 4vw, 52px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #0b0b0b; }
+    .bball-metrics-track { width: 100%; }
+    .bball-metrics-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, var(--max)); margin: 0 auto; }
+    .bball-metrics-group .bball-impact-stat { min-height: 92px; padding: 0 clamp(18px, 3vw, 42px); border-left: 1px solid var(--line); }
+    .bball-metrics-group .bball-impact-stat:last-child { border-right: 1px solid var(--line); }
+    .bball-metrics-group .bball-impact-stat strong { display: block; margin: 0 0 10px; color: var(--paper); font-size: clamp(34px, 4vw, 58px); line-height: .86; letter-spacing: -.08em; }
+    .bball-metrics-group .bball-impact-stat span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    @media (max-width: 760px) {
+      .bball-metrics-group { grid-template-columns: 1fr; gap: 20px; width: calc(100% - 40px); }
+      .bball-metrics-group .bball-impact-stat { min-height: 0; padding: 0 0 20px; border-right: 0; border-bottom: 1px solid var(--line); border-left: 0; }
+      .bball-metrics-group .bball-impact-stat:last-child { padding-bottom: 0; border-right: 0; border-bottom: 0; }
+    }
+
+    .bball-approach .bball-impact {
+      margin-top: 12px;
+      padding: 16px 0 18px;
+    }
+
+    .bball-approach .bball-impact-stat strong {
+      margin-bottom: 6px;
+      font-size: clamp(22px, 2.8vw, 34px);
+    }
+
+    .bball-approach .bball-impact-stat span {
+      font-size: 9px;
     }
 
     .bball-impact-section {
@@ -439,7 +481,7 @@
     }
 
     .bball-programs-heading {
-      grid-column: 1;
+      grid-column: 1 / -1;
       max-width: 58ch;
       margin-bottom: 8px;
     }
@@ -600,8 +642,8 @@
     }
 
     .bball-performance-panel::before {
-      background-image: url("images/Basketball/basketball-action-IMG_3167.JPG");
-      background-position: center 64%;
+      background-image: url("images/Basketball/IMG_3167.JPG");
+      background-position: 58% center;
     }
 
     .bball-registration {
@@ -898,7 +940,7 @@
     @media (max-width: 760px) {
       .bball-impact-photo img { object-position: 68% center; }
       .bball-impact-photo--training img { object-position: 35% center; }
-      .bball-performance-panel::before { background-position: 28% center; }
+      .bball-performance-panel::before { background-position: 34% center; }
 
       .bball-hero {
         min-height: 78vh;
@@ -971,6 +1013,7 @@
     <section class="bball-approach" id="bball-approach">
       <figure class="bball-intro-media">
         <img src="images/Basketball/The Coach.png" alt="ARCENI basketball coach holding a basketball">
+        <figcaption>Meet Coach Almas (AL)</figcaption>
       </figure>
 
       <div class="bball-intro-content">
@@ -978,7 +1021,7 @@
         <h1>Development is <span>Personal</span></h1>
 
         <div class="bball-intro-copy">
-          <p>Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody character, discipline, teamwork and grit. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
+          <p>Arceni Basketball provides personalized training, holistic development and leadership to gain a competititve edge. Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody <strong>character, discipline, teamwork and grit</strong>. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
 
           <div class="bball-details" aria-label="ARCENI Basketball program details">
             <div class="bball-detail">
@@ -998,32 +1041,24 @@
               <span class="bball-detail-value">Open</span>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <section class="bball-impact-photo" aria-label="Basketball shooting practice">
-      <img src="images/Basketball/IMG_2199.JPG" alt="A coach watching a player take a jump shot on an outdoor court">
+    <section class="bball-metrics-section" aria-label="ARCENI Basketball impact">
+      <div class="bball-metrics-track">
+        <div class="bball-metrics-group">
+          <div class="bball-impact-stat"><strong>12+</strong><span>Years Experience</span></div>
+          <div class="bball-impact-stat"><strong>500+</strong><span>Players Impacted</span></div>
+          <div class="bball-impact-stat"><strong>10+</strong><span>Teams Impacted</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="bball-programs" id="bball-programs" aria-label="ARCENI programs">
     <div class="bball-programs-heading">
       <h2>Programs.</h2>
-    </div>
-
-    <div class="bball-hero-impact" aria-label="ARCENI Basketball impact">
-      <div class="bball-impact-stat">
-        <strong>12+</strong>
-        <span>Years Experience</span>
-      </div>
-      <div class="bball-impact-stat">
-        <strong>500+</strong>
-        <span>Players Impacted</span>
-      </div>
-      <div class="bball-impact-stat">
-        <strong>10+</strong>
-        <span>Teams Impacted</span>
-      </div>
     </div>
 
     <div class="bball-development-panel">
@@ -1039,14 +1074,10 @@
       <div class="bball-development-content">
         <span class="bball-development-kicker">Perform With Purpose</span>
         <h2>Performance</h2>
-        <p>Translate preparation into confident game performance through sharper habits, competitive awareness and purposeful support.</p>
+        <p>Build game-ready habits, sharpen decision-making under pressure and perform with confidence when it matters most.</p>
         <a class="bball-panel-cta" href="#player-registration" aria-label="Register interest">↗</a>
       </div>
     </div>
-    </section>
-
-    <section class="bball-impact-photo bball-impact-photo--training" aria-label="Basketball training session">
-      <img src="images/Basketball/faq-training-IMG_6604.JPG" alt="A basketball coach leading players through footwork drills on an outdoor court">
     </section>
 
     <section class="bball-registration" id="player-registration" aria-labelledby="player-registration-title">
