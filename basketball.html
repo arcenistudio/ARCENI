@@ -687,6 +687,11 @@
       white-space: normal;
     }
 
+    .bball-registration-heading {
+      grid-column: 1;
+      align-self: start;
+    }
+
     .bball-registration-heading p {
       max-width: 38ch;
       margin: 0;
@@ -695,15 +700,41 @@
       line-height: 1.7;
     }
 
-    .bball-registration-heading p:last-of-type { display: none; }
+    .bball-registration-process {
+      display: grid;
+      gap: 14px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: process-step;
+    }
+
+    .bball-registration-process li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      counter-increment: process-step;
+    }
+
+    .bball-registration-process li::before {
+      color: var(--muted);
+      content: counter(process-step, decimal-leading-zero);
+      font-size: 10px;
+    }
 
     .bball-registration-form {
+      grid-column: 2;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
         "name email"
         "phone location"
-        "role service"
         "message message"
         "submit submit";
       gap: 18px 20px;
@@ -713,8 +744,6 @@
     .bball-registration-form .contact-email { grid-area: email; }
     .bball-registration-form .contact-phone { grid-area: phone; }
     .bball-registration-form .contact-location { grid-area: location; }
-    .bball-registration-form .contact-role { grid-area: role; }
-    .bball-registration-form .contact-service { grid-area: service; }
     .bball-registration-form .contact-message { grid-area: message; }
 
     .bball-registration-field {
@@ -1000,6 +1029,11 @@
         padding: 64px 20px 84px;
       }
 
+      .bball-registration-heading,
+      .bball-registration-form {
+        grid-column: 1;
+      }
+
       .bball-registration-form {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -1007,8 +1041,6 @@
           "email"
           "phone"
           "location"
-          "role"
-          "service"
           "message"
           "submit";
       }
@@ -1044,7 +1076,7 @@
       </figure>
 
       <div class="bball-intro-content">
-        <p class="bball-intro-eyebrow">The ARCENI approach</p>
+        <p class="bball-intro-eyebrow">What we do</p>
         <h1>Development is <span>Personal</span></h1>
 
         <div class="bball-intro-copy">
@@ -1056,7 +1088,7 @@
               <span class="bball-detail-value">Players · Teams · Organizations</span>
             </div>
             <div class="bball-detail">
-              <span class="bball-detail-label">Services</span>
+              <span class="bball-detail-label">Programs</span>
               <span class="bball-detail-value">Development · Performance</span>
             </div>
             <div class="bball-detail">
@@ -1109,11 +1141,9 @@
 
     <section class="bball-registration" id="player-registration" aria-labelledby="player-registration-title">
       <div class="bball-registration-heading">
-        <h2 id="player-registration-title">Start your Journey.</h2>
+        <h2 id="player-registration-title">Book a Consultation</h2>
         <p>Tell us about your goals, team needs or basketball program. We’ll help you find a practical next step on and off the court.</p>
-        <p>Tell us a little about yourself and what you want to build. We’ll follow up with the right next step for your player-development journey.</p>
       </div>
-
       <form class="bball-registration-form" action="https://formspree.io/f/xpppdveo" method="POST">
         <div class="bball-registration-field contact-name">
           <label for="player-name">Name</label>
@@ -1127,27 +1157,9 @@
           <label for="player-phone">Phone</label>
           <input id="player-phone" name="phone" type="tel" autocomplete="tel">
         </div>
-        <div class="bball-registration-field contact-role">
-          <label for="player-level">Role or organization</label>
-          <select id="player-level" name="level" required>
-            <option value="">Choose one</option>
-            <option value="player">Player</option>
-            <option value="coach">Coach</option>
-            <option value="team">Team</option>
-            <option value="organization">Organization</option>
-          </select>
-        </div>
         <div class="bball-registration-field contact-location">
           <label for="player-location">Location</label>
           <input id="player-location" name="location" type="text" autocomplete="address-level2" placeholder="City / country">
-        </div>
-        <div class="bball-registration-field contact-service">
-          <label for="player-service">I'm interested in</label>
-          <select id="player-service" name="service" required>
-            <option value="">Choose one</option>
-            <option value="development">Development</option>
-            <option value="performance">Performance</option>
-          </select>
         </div>
         <div class="bball-registration-field wide contact-message">
           <label for="player-goals">How can we help?</label>
