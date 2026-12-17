@@ -344,6 +344,12 @@
       line-height: 1.75;
     }
 
+    .bball-intro-copy .bball-approach-lead {
+      color: var(--paper);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
     .bball-impact {
       order: 3;
       display: grid;
@@ -997,14 +1003,14 @@
 
       .bball-hero h1 { font-size: clamp(42px, 14vw, 72px); }
       .bball-hero-lower { display: block; }
-      .bball-hero-actions { align-items: stretch; flex-direction: column; margin-top: 30px; }
-      .bball-hero-cta { width: 100%; }
+      .bball-hero-actions { align-items: stretch; flex-direction: row; gap: 10px; margin-top: 30px; }
+      .bball-hero-cta { width: auto; min-width: 0; flex: 1 1 0; padding-inline: 10px; }
 
       .bball-approach {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 42px;
+        gap: 20px;
         padding: 32px 20px 52px;
       }
 
@@ -1012,7 +1018,8 @@
       .bball-intro-copy { display: contents; }
       .bball-intro-eyebrow { order: 1; }
       .bball-intro-content h1 { order: 2; }
-      .bball-intro-copy > p { order: 3; }
+      .bball-intro-content h1 { margin-bottom: 0; }
+      .bball-intro-copy > p { order: 3; margin-bottom: 0; }
       .bball-intro-media { order: 4; }
       .bball-intro-copy > .bball-details { order: 5; }
 
@@ -1047,6 +1054,16 @@
       .bball-registration-field.wide,
       .bball-registration-submit { grid-column: auto; }
     }
+    .impact-section{width:100%;padding:clamp(80px,10vw,140px) max(24px,4vw) 120px;background:var(--black);color:var(--paper)}
+    .impact-section>.impact-wrap{width:min(100%,var(--max));margin:0 auto}
+    .impact-intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,8vw,120px);align-items:end;margin-bottom:clamp(46px,7vw,86px)}
+    .impact-kicker{margin:0 0 18px;color:rgba(244,241,238,.58);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.impact-intro h2{max-width:8ch;margin:0;color:var(--muted);font-size:clamp(42px,6vw,82px);line-height:.86;letter-spacing:-.1em}.impact-intro-copy{max-width:46ch;margin:0;color:rgba(244,241,238,.68);font-size:15px;line-height:1.75}
+    .impact-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(244,241,238,.3);border-bottom:1px solid rgba(244,241,238,.3);margin-bottom:clamp(46px,7vw,86px)}.impact-metric{min-height:190px;padding:28px 24px 30px 0;border-right:1px solid rgba(244,241,238,.22)}.impact-metric:not(:first-child){padding-left:24px}.impact-metric:last-child{border-right:0}.impact-metric strong{display:block;font-size:clamp(39px,4.9vw,67px);font-weight:400;line-height:.86;letter-spacing:-.1em}.impact-metric span{display:block;margin-top:22px;color:rgba(244,241,238,.66);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .impact-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.impact-gallery-heading h3{margin:0;font-size:clamp(28px,3vw,42px);font-weight:400;letter-spacing:-.08em}.impact-gallery-heading p{margin:0;color:rgba(244,241,238,.55);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.impact-gallery-controls{display:flex;gap:8px;margin-left:auto}.impact-gallery-controls button{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(244,241,238,.45);background:transparent;color:var(--paper);font-size:18px;line-height:1;cursor:pointer;transition:background .2s ease,color .2s ease}.impact-gallery-controls button:hover,.impact-gallery-controls button:focus-visible{background:var(--paper);color:var(--black)}.impact-gallery-controls button:disabled{cursor:not-allowed;opacity:.35}.impact-gallery-shell{overflow:hidden}.impact-gallery{display:flex;gap:10px;transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform}.impact-gallery figure{position:relative;flex:0 0 100%;height:clamp(300px,44vw,520px);min-height:0;margin:0;overflow:hidden;background:#191919}.impact-gallery img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82);transition:transform .6s cubic-bezier(.22,1,.36,1),filter .4s ease}.impact-gallery figure:hover img{transform:scale(1.05);filter:saturate(1)}.impact-gallery figcaption{position:absolute;right:16px;bottom:14px;left:auto;max-width:calc(100% - 32px);overflow:hidden;color:#fff;font-size:13px;font-weight:400;line-height:1.5;text-align:right;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(0,0,0,.8);white-space:nowrap}.impact-gallery figcaption strong{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.impact-gallery figcaption span{letter-spacing:0;text-transform:none}
+    @media(max-width:800px){.impact-section{padding:72px 20px 88px}.impact-intro{grid-template-columns:1fr;gap:28px}.impact-metrics{grid-template-columns:1fr;margin-bottom:60px}.impact-metric,.impact-metric:not(:first-child){min-height:0;padding:22px 0;border-right:0;border-bottom:1px solid rgba(244,241,238,.22)}.impact-metric:last-child{border-bottom:0}.impact-metric strong{font-size:49px}.impact-metric span{margin-top:14px}.impact-gallery-heading{display:grid;grid-template-columns:1fr auto;align-items:end}.impact-gallery-heading p{grid-column:1 / -1;grid-row:2;margin-top:10px}.impact-gallery-controls button{width:34px;height:34px}.impact-gallery figure{height:clamp(260px,78vw,460px)}}
+    @media(prefers-reduced-motion:reduce){.impact-gallery img{transition:none}}
+    @media(min-width:801px){.impact-section>.impact-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:clamp(28px,8vw,120px)}.impact-intro{grid-column:1;display:block;margin:0}.impact-metrics{grid-column:2;align-self:start;margin:29px 0 0}.impact-gallery-heading,.impact-gallery-shell{grid-column:1 / -1}}
+    @media(max-width:800px){.impact-section>.impact-wrap{display:block}}
   </style>
 </head>
 <body>
@@ -1080,6 +1097,7 @@
         <h1>Development is <span>Personal</span></h1>
 
         <div class="bball-intro-copy">
+          <p class="bball-approach-lead">At Arceni Basketball, we believe sports, basketball in particular &ndash; is an entire universe in itself, where hearts beat, passion breathes, growth and untapped human potential lies.</p>
           <p>Our philosophy is enshrined in building a strong foundation for aspiring basketball players, fostering communities that embody <strong>character, discipline, teamwork and grit</strong>. On court, the work is practical and focused: learn the skill, apply it under pressure, and carry that growth into competition and everyday life.</p>
 
           <div class="bball-details" aria-label="ARCENI Basketball program details">
@@ -1105,12 +1123,17 @@
       </div>
     </section>
 
-    <section class="bball-metrics-section" aria-label="ARCENI Basketball impact">
-      <div class="bball-metrics-track">
-        <div class="bball-metrics-group">
-          <div class="bball-impact-stat"><strong>12+</strong><span>Years Experience</span></div>
-          <div class="bball-impact-stat"><strong>500+</strong><span>Players Impacted</span></div>
-          <div class="bball-impact-stat"><strong>10+</strong><span>Teams Impacted</span></div>
+    <section class="impact-section" id="impact" aria-labelledby="impact-title">
+      <div class="impact-wrap">
+        <div class="impact-intro"><div><p class="impact-kicker">Coaching in Action</p><h2 id="impact-title">Gallery</h2></div></div>
+        <div class="impact-gallery-heading"><div><h3>Training in Action.</h3><p>Training / Nairobi + beyond</p></div><div class="impact-gallery-controls" aria-label="Gallery controls"><button type="button" data-gallery-prev aria-label="Previous photo">←</button><button type="button" data-gallery-next aria-label="Next photo">→</button></div></div>
+        <div class="impact-gallery-shell">
+        <div class="impact-gallery" aria-label="ARCENI Basketball photo gallery" aria-live="polite">
+          <figure><img src="images/Basketball/IMG_6604.JPG" alt="Basketball coaching session on court" loading="lazy"><figcaption>Every repetition is a step toward confident, purposeful play.</figcaption></figure>
+          <figure><img src="images/Basketball/IMG_2199.JPG" alt="Basketball player taking a shot" loading="lazy"><figcaption>Master the basics, trust the work, and let your game grow.</figcaption></figure>
+          <figure><img src="images/Basketball/IMG_4640.JPG" alt="Coach and player talking courtside" loading="lazy"><figcaption>Great players grow through honest conversation and shared belief.</figcaption></figure>
+          <figure><img src="images/Basketball/IMG_2433.JPG" alt="Basketball training group on court" loading="lazy"><figcaption>Bring character, discipline, teamwork, and grit to every possession.</figcaption></figure>
+        </div>
         </div>
       </div>
     </section>
@@ -1232,6 +1255,42 @@
         }
       });
     });
+  </script>
+  <script>
+    const impactSection = document.querySelector('#impact');
+    const programsSection = document.querySelector('#bball-programs');
+    if (impactSection && programsSection) programsSection.after(impactSection);
+    document.querySelector('.impact-gallery-heading > div:first-child')?.remove();
+  </script>
+  <script>
+    const gallery = document.querySelector('.impact-gallery');
+    const gallerySlides = gallery ? [...gallery.querySelectorAll('figure')] : [];
+    const previousPhoto = document.querySelector('[data-gallery-prev]');
+    const nextPhoto = document.querySelector('[data-gallery-next]');
+    const galleryShell = document.querySelector('.impact-gallery-shell');
+    let galleryIndex = 0;
+    let galleryTimer;
+    const updateGallery = () => {
+      if (!gallery) return;
+      gallery.style.transform = `translateX(calc(-${galleryIndex} * (100% + 10px)))`;
+      if (previousPhoto) previousPhoto.disabled = galleryIndex === 0;
+      if (nextPhoto) nextPhoto.disabled = galleryIndex === gallerySlides.length - 1;
+    };
+    previousPhoto?.addEventListener('click', () => { galleryIndex = Math.max(0, galleryIndex - 1); updateGallery(); });
+    nextPhoto?.addEventListener('click', () => { galleryIndex = Math.min(gallerySlides.length - 1, galleryIndex + 1); updateGallery(); });
+    const advanceGallery = () => { galleryIndex = (galleryIndex + 1) % gallerySlides.length; updateGallery(); };
+    const startGallery = () => {
+      if (gallerySlides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      clearInterval(galleryTimer);
+      galleryTimer = setInterval(advanceGallery, 5000);
+    };
+    const stopGallery = () => clearInterval(galleryTimer);
+    galleryShell?.addEventListener('mouseenter', stopGallery);
+    galleryShell?.addEventListener('mouseleave', startGallery);
+    galleryShell?.addEventListener('focusin', stopGallery);
+    galleryShell?.addEventListener('focusout', startGallery);
+    updateGallery();
+    startGallery();
   </script>
 </body>
 </html>
