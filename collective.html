@@ -24,8 +24,8 @@
     .collective-eyebrow { margin:0 0 22px; color:rgba(244,241,238,.76); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
     .collective-hero h1 { max-width:8ch; margin:0; font-size:clamp(56px,10vw,132px); line-height:.82; letter-spacing:-.1em; text-transform:uppercase; }
     .collective-hero h1 span { color:var(--muted); }
-    .collective-hero-lower { display:block; max-width:48ch; margin-top:34px; }
-    .collective-hero-copy { max-width:48ch; margin:0; color:rgba(244,241,238,.8); font-size:clamp(15px,1.6vw,18px); line-height:1.7; }
+    .collective-hero-lower { display:block; max-width:68ch; margin-top:34px; }
+    .collective-hero-copy { max-width:68ch; margin:0; color:rgba(244,241,238,.8); font-size:clamp(15px,1.6vw,18px); line-height:1.7; }
     .collective-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
     .collective-hero-cta.secondary { color:var(--paper); background:transparent; }
     .collective-hero-cta.secondary:hover,.collective-hero-cta.secondary:focus-visible { color:var(--black); background:var(--paper); }
@@ -66,6 +66,7 @@
       .collective-card { min-height:320px; }
       .collective-footer { width:calc(100% - 40px); align-items:flex-start; flex-direction:column; }
     }
+    @media(min-width:761px){.collective-hero h1{max-width:14ch}}
 </style>
 <style>
   @media(min-width:761px){
@@ -90,8 +91,8 @@
   <main>
     <section class="collective-hero" aria-labelledby="collective-title">
       <div class="collective-hero-content">
-        <p class="collective-eyebrow">Lead to Impact</p>
-        <h1 id="collective-title">Collective</h1>
+        <p class="collective-eyebrow">ARCENI COLLECTIVE</p>
+        <h1 id="collective-title">Lead to<br><span>Impact</span></h1>
         <div class="collective-hero-lower">
           <p class="collective-hero-copy">A focused space for young people and emerging leaders to find clarity, build confidence and turn meaningful ideas into purposeful action.</p>
           <div class="collective-hero-actions">

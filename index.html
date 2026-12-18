@@ -59,6 +59,8 @@
     .feature-panel-content > * { position:relative; z-index:1; }
     .basketball-panel .feature-panel-content:after,
     .collective-panel .feature-panel-content:after { display:none; }
+    .basketball-panel .feature-panel-content:after { display:block; content:"01"; }
+    .collective-panel .feature-panel-content:after { display:block; content:"02"; }
 
     /* Immersive editorial opening hero. */
     .welcome-nav { position:absolute; z-index:5; top:0; left:50%; transform:translateX(-50%); }
@@ -94,15 +96,18 @@
     .arceni-hero-slide { position:absolute; inset:0; display:flex; opacity:0; pointer-events:none; transform:scale(1.02); transition:opacity .7s ease,transform 1s cubic-bezier(.22,1,.36,1); }
     .arceni-hero-slide.is-active { opacity:1; pointer-events:auto; transform:scale(1); }
     .arceni-hero-slide .feature-panel { width:100%; }
-    .arceni-hero-controls { position:absolute; z-index:4; right:max(24px,6vw); bottom:clamp(24px,4vh,48px); display:flex; align-items:center; gap:10px; }
+    .arceni-hero-controls { position:absolute; z-index:4; top:clamp(120px,16vh,180px); right:max(24px,6vw); display:flex; align-items:center; gap:10px; }
     .arceni-hero-control { display:grid; width:42px; height:42px; place-items:center; border:1px solid rgba(247,244,239,.68); color:var(--white); background:rgba(5,5,5,.26); font:inherit; font-size:18px; cursor:pointer; transition:background .2s ease,color .2s ease; }
     .arceni-hero-control:hover,.arceni-hero-control:focus-visible { color:var(--black); background:var(--white); }
     .arceni-hero-dots { display:flex; gap:7px; margin:0 4px; }
     .arceni-hero-dot { width:24px; height:2px; padding:0; border:0; background:rgba(247,244,239,.42); cursor:pointer; transition:background .2s ease,width .2s ease; }
     .arceni-hero-dot.is-active { width:42px; background:var(--white); }
     .arceni-hero-status { position:absolute; z-index:4; right:max(24px,6vw); top:clamp(120px,16vh,180px); color:rgba(247,244,239,.78); font-size:10px; font-weight:700; letter-spacing:.14em; }
-    @media(max-width:800px){.arceni-hero-control{width:38px;height:38px}.arceni-hero-controls{right:20px;bottom:22px}.arceni-hero-status{top:120px;right:20px}}
+    @media(max-width:800px){.arceni-hero-control{width:38px;height:38px}.arceni-hero-controls{top:120px;right:20px}.arceni-hero-status{top:120px;right:20px}}
     @media(prefers-reduced-motion:reduce){.arceni-hero-slide{transition:none}}
+    .arceni-hero-control { display:none; }
+    .arceni-hero-status { display:none; }
+    .index-opening { display:none; }
     #collective { display:none; }
     .index-footer { display:none; }
      @media(max-width:800px){ .index-footer { width:calc(100% - 40px); align-items:flex-start; flex-direction:column; } }
@@ -115,13 +120,15 @@
     <div class="arceni-hero-slides">
       <a class="feature-panel basketball-panel arceni-hero-slide" href="basketball.html" aria-label="Explore ARCENI Basketball"><div class="feature-panel-content"><span>Train With Purpose</span><h2 data-description="Personalized training, holistic development and leadership to gain a competitive edge on and off the court.">The Basketball.</h2><span class="feature-panel-content-link">Join a program ↗</span></div></a>
       <a class="feature-panel collective-panel arceni-hero-slide" href="collective.html" aria-label="Explore ARCENI Collective"><div class="feature-panel-content"><span>Lead to Impact</span><h2 data-description="Coaching and leadership programs for individuals to build self-awareness, confidence in careers and life.">Collective</h2><span class="feature-panel-content-link">Join a Program</span></div></a>
+      <a class="feature-panel consulting-panel arceni-hero-slide" href="contact.html" aria-label="Book a Consulting consultation"><div class="feature-panel-content"><span>Move Ideas Forward</span><h2 data-description="Focused consulting for leaders and organizations ready to turn complex challenges into clear, practical progress.">Consulting</h2><span class="feature-panel-content-link">Book a Consultation</span></div></a>
     </div>
-    <span class="arceni-hero-status" aria-live="polite">01 / 02</span>
+    <span class="arceni-hero-status" aria-live="polite">01 / 03</span>
     <div class="arceni-hero-controls" aria-label="Hero carousel controls">
       <button class="arceni-hero-control" type="button" data-hero-prev aria-label="Previous slide">←</button>
       <div class="arceni-hero-dots">
         <button class="arceni-hero-dot is-active" type="button" data-hero-dot="0" aria-label="Go to Basketball slide" aria-current="true"></button>
         <button class="arceni-hero-dot" type="button" data-hero-dot="1" aria-label="Go to Collective slide"></button>
+        <button class="arceni-hero-dot" type="button" data-hero-dot="2" aria-label="Go to Consulting slide"></button>
       </div>
       <button class="arceni-hero-control" type="button" data-hero-next aria-label="Next slide">→</button>
     </div>
@@ -136,13 +143,15 @@
     const heroSlideContainer = document.querySelector('.arceni-hero-slides');
     const basketballPanel = document.querySelector('.basketball-panel');
     const collectivePanel = document.querySelector('.collective-panel.arceni-hero-slide');
-    [basketballPanel, collectivePanel].forEach((slide) => slide && heroSlideContainer?.appendChild(slide));
+    const consultingPanel = document.querySelector('.consulting-panel.arceni-hero-slide');
+    [basketballPanel, collectivePanel, consultingPanel].forEach((slide) => slide && heroSlideContainer?.appendChild(slide));
     basketballPanel?.classList.add('is-active');
     const indexNav = document.querySelector('.welcome-nav');
     if (indexNav && !indexNav.querySelector('.index-nav-cta')) {
       indexNav.insertAdjacentHTML('beforeend', '<a class="index-nav-cta" href="consulting.html#consulting-contact">Get in touch ↗</a>');
     }
     document.querySelector('.index-nav-cta')?.setAttribute('href', 'contact.html');
+    document.querySelector('.index-nav-cta')?.remove();
     const indexFooterMeta = document.querySelector('.index-footer-meta');
     if (indexFooterMeta) indexFooterMeta.textContent = '\u00a9 2026 ARCENI \u00b7 Nairobi \u00b7 Kenya';
     const basketballPanelCta = document.querySelector('.basketball-panel .feature-panel-content-link');
@@ -153,6 +162,11 @@
     const heroDots = [...document.querySelectorAll('[data-hero-dot]')];
     const heroStatus = document.querySelector('.arceni-hero-status');
     const heroCarousel = document.querySelector('.arceni-hero-carousel');
+    heroSlides.forEach((slide) => slide.addEventListener('click', (event) => {
+      event.preventDefault();
+      setHeroSlide(heroIndex + 1);
+      startHero();
+    }));
     let heroIndex = 0;
     let heroTimer;
     const setHeroSlide = (nextIndex) => {
@@ -168,7 +182,7 @@
     const startHero = () => {
       if (heroSlides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       clearInterval(heroTimer);
-      heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 4000);
+      heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 2500);
     };
     const stopHero = () => clearInterval(heroTimer);
     document.querySelector('[data-hero-prev]')?.addEventListener('click', () => { setHeroSlide(heroIndex - 1); startHero(); });
@@ -178,7 +192,7 @@
     heroCarousel?.addEventListener('mouseleave', startHero);
     heroCarousel?.addEventListener('focusin', stopHero);
     heroCarousel?.addEventListener('focusout', startHero);
-    ['Basketball', 'Collective'].forEach((title, index) => {
+    ['Basketball', 'Collective', 'Consulting'].forEach((title, index) => {
       const heading = heroSlides[index]?.querySelector('h2');
       if (heading) heading.textContent = title;
     });

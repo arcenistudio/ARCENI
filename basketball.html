@@ -929,10 +929,10 @@
 
       .bball-hero h1 {
         max-width: 100%;
-        font-size: clamp(42px, 14vw, 72px);
+        font-size: clamp(40px, 12vw, 64px);
         line-height: .88;
         letter-spacing: -.09em;
-        white-space: nowrap;
+        white-space: normal;
       }
 
       .bball-hero-actions {
@@ -1041,9 +1041,10 @@
       .bball-intro-eyebrow { order: 1; }
       .bball-intro-content h1 { order: 2; }
       .bball-intro-content h1 { margin-bottom: 0; }
-      .bball-intro-copy > p { order: 3; margin-bottom: 0; }
+      .bball-intro-copy > p { order: 5; margin-bottom: 0; }
+      .bball-intro-copy > p.bball-approach-lead { order: 3; }
       .bball-intro-media { order: 4; }
-      .bball-intro-copy > .bball-details { order: 5; }
+      .bball-intro-copy > .bball-details { order: 6; }
 
       .bball-intro-media {
         min-height: 0;
@@ -1091,6 +1092,10 @@
     @media (max-width: 800px) {
       .impact-gallery figure { height: clamp(338px, 101.4vw, 598px); }
     }
+    @media (min-width: 761px) {
+      .bball-hero h1 { max-width: 14ch; }
+    }
+    #bball-programs { display: none; }
   </style>
 </head>
 <body>
@@ -1100,7 +1105,8 @@
         <a class="bball-hero-wordmark" href="#bball-hero-title">ARCENI<sup>®</sup></a>
       </nav>
       <div class="bball-hero-content">
-        <h1 id="bball-hero-title">Basketball</h1>
+        <p class="bball-hero-eyebrow">ARCENI BASKETBALL</p>
+        <h1 id="bball-hero-title">Train With <span>Purpose</span></h1>
         <p class="bball-hero-description">Build strong fundamentals, sharpen your overall game and bring character, discipline, teamwork and grit on and off the court.</p>
         <div class="bball-hero-lower">
           <div class="bball-hero-actions">
@@ -1257,6 +1263,11 @@
   </main>
   <script>
     document.querySelector('.bball-hero-wordmark')?.setAttribute('href', 'index.html');
+    const secondaryHeroCta = document.querySelector('.bball-hero-cta.secondary');
+    if (secondaryHeroCta) {
+      secondaryHeroCta.href = '#player-registration';
+      secondaryHeroCta.textContent = 'Work With Us ↗';
+    }
     const scrollButton = document.querySelector('.bball-scroll-button');
     scrollButton?.remove();
     if (scrollButton) {
