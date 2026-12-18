@@ -1094,6 +1094,10 @@
     }
     @media (min-width: 761px) {
       .bball-hero h1 { max-width: 14ch; }
+      .bball-approach { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+      .bball-intro-content { grid-column:1; grid-row:1; }
+      .bball-intro-media { grid-column:2; grid-row:1; width:100%; height:auto; aspect-ratio:4 / 5; align-self:center; justify-self:end; }
+      .bball-details { grid-column:2; grid-row:2; width:100%; justify-self:end; margin-top:0; }
     }
     #bball-programs { display: none; }
   </style>

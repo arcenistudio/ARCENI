@@ -163,6 +163,7 @@
     const heroStatus = document.querySelector('.arceni-hero-status');
     const heroCarousel = document.querySelector('.arceni-hero-carousel');
     heroSlides.forEach((slide) => slide.addEventListener('click', (event) => {
+      if (event.target.closest('.feature-panel-content-link')) return;
       event.preventDefault();
       setHeroSlide(heroIndex + 1);
       startHero();
