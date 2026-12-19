@@ -256,6 +256,9 @@
     archerSummary.className='collective-archer-summary';
      archerSummary.textContent='A focused one-to-one coaching journey to turn uncertainty into clarity, build confidence in your choices and take purposeful action.';
     archerInfo.before(archerSummary);
+    const archerPhoto=document.createElement('figure');
+    archerPhoto.className='collective-archer-photo';
+    archerPhoto.innerHTML='<img src="images/Collective/coaching-conversation.jpg" alt="A coaching conversation between two people outdoors"><figcaption>Space to reflect, clarify and move forward.</figcaption>';
     const archerEyebrow=document.createElement('p');
     archerEyebrow.className='collective-archer-eyebrow';
     archerEyebrow.textContent='1-on-1 Coaching';
@@ -267,7 +270,7 @@
       const archerRight=document.createElement('div');
       archerLeft.className='collective-archer-left';
       archerRight.className='collective-archer-right';
-      archerLeft.append(archerEyebrow, archerCard.querySelector('h3'), archerSummary);
+      archerLeft.append(archerEyebrow, archerCard.querySelector('h3'), archerSummary, archerPhoto);
       archerRight.append(archerInfo);
       const archerCohort=archerInfo.lastElementChild;
       if(archerCohort){ archerCohort.className='collective-archer-cohort'; archerLeft.append(archerCohort); }
@@ -276,6 +279,7 @@
     }
     if(archerCta){ archerCta.textContent='Contact Us ↗'; archerCta.href='contact.html'; }
     archerSection.querySelector('.collective-programs').appendChild(archerCard);
+    archerSection.prepend(archerPhoto);
     if(document.querySelector('.collective-catalyst-section')) document.querySelector('.collective-catalyst-section').before(archerSection);
     else document.querySelector('#programs')?.after(archerSection);
     const registration=document.createElement('section');
@@ -536,7 +540,6 @@
   if (archerProgramCard && archerBenefitsSection) archerProgramCard.appendChild(archerBenefitsSection);
 </script>
 <script>
-  document.querySelector('#archer-fit')?.remove();
   document.querySelector('#archer-program .collective-archer-audience')?.remove();
 </script>
 <script>
@@ -795,7 +798,6 @@
   }
 </script>
 <script>
-  document.querySelector('#archer-registration')?.remove();
 </script>
 <style>
   .collective-archer-contact-cta { display:inline-flex; align-items:center; justify-content:space-between; gap:18px; width:max-content; margin-top:28px; padding:14px 18px; border:1px solid var(--paper); color:var(--black); background:var(--paper); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; transition:background .2s ease,color .2s ease; }
@@ -811,5 +813,328 @@
     archerContactColumn.appendChild(archerContactCta);
   }
 </script>
+<script>
+  document.querySelector('#archer-program .collective-archer-engagement')?.remove();
+  document.querySelector('#archer-program .collective-archer-audience')?.remove();
+</script>
+<style>
+  .collective-archer-outcomes-grid { display:block; min-height:0; }
+  .collective-archer-outcomes-left { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,8vw,120px); align-items:end; padding:0 0 clamp(38px,6vw,70px); border-bottom:1px solid var(--line); }
+  .collective-archer-outcomes-left .collective-kicker { grid-column:1 / -1; margin-bottom:0; }
+  .collective-archer-outcomes-left h2 { grid-column:1; max-width:10ch; }
+  .collective-archer-outcomes-left .collective-archer-outcomes-intro { grid-column:2; max-width:48ch; margin:0; }
+  .collective-archer-outcomes-right { padding:0; border:0; }
+  .collective-archer-outcomes-right .collective-archer-outcomes-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 34px; margin-top:0; counter-reset:archer-outcome; }
+  .collective-archer-outcome { position:relative; display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:16px; padding:28px 0; border-bottom:1px solid var(--line); counter-increment:archer-outcome; }
+  .collective-archer-outcome::before { grid-column:1; grid-row:1 / span 3; color:var(--muted); content:counter(archer-outcome, decimal-leading-zero); font-size:11px; font-weight:700; letter-spacing:.12em; }
+  .collective-archer-outcome-icon { display:none; }
+  .collective-archer-outcome h3,
+  .collective-archer-outcome p,
+  .collective-archer-outcome-note { grid-column:2; }
+  .collective-archer-outcome h3 { font-size:20px; }
+  .collective-archer-outcome p { margin-top:12px; }
+  .collective-archer-outcome-note { margin-top:16px; }
+  @media(max-width:760px){
+    .collective-archer-outcomes-left { display:block; padding-bottom:34px; }
+    .collective-archer-outcomes-left h2 { max-width:none; margin-top:20px; }
+    .collective-archer-outcomes-left .collective-archer-outcomes-intro { margin-top:24px; }
+    .collective-archer-outcomes-right { padding:0 24px; }
+    .collective-archer-outcomes-right .collective-archer-outcomes-list { grid-template-columns:1fr; }
+  }
+</style>
+<style>
+  .collective-archer-outcomes-grid { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); background:#17171b; }
+  .collective-archer-outcomes-visual { display:none; }
+  .collective-archer-outcomes-content { display:contents; }
+  .collective-archer-outcomes-left { padding:clamp(34px,5vw,72px); }
+  .collective-archer-outcomes-right { padding:clamp(34px,5vw,72px); border-left:1px solid rgba(244,241,238,.16); }
+  .collective-archer-outcomes-right .collective-archer-outcomes-list { margin-top:0; }
+  @media(max-width:760px){
+    .collective-archer-outcomes-grid { grid-template-columns:1fr; }
+    .collective-archer-outcomes-left,
+    .collective-archer-outcomes-right { padding:34px 24px; }
+    .collective-archer-outcomes-right { border-top:1px solid rgba(244,241,238,.16); border-left:0; }
+  }
+</style>
+<script>
+  const archerOutcomesGrid = document.querySelector('#archer-outcomes .collective-archer-outcomes-grid');
+  const archerOutcomesContent = archerOutcomesGrid?.querySelector('.collective-archer-outcomes-content');
+  if (archerOutcomesGrid && archerOutcomesContent && !archerOutcomesGrid.querySelector('.collective-archer-outcomes-left')) {
+    const leftColumn = document.createElement('div');
+    const rightColumn = document.createElement('div');
+    leftColumn.className = 'collective-archer-outcomes-left';
+    rightColumn.className = 'collective-archer-outcomes-right';
+    ['.collective-kicker', 'h2', '.collective-archer-outcomes-intro'].forEach((selector) => {
+      const element = archerOutcomesContent.querySelector(selector);
+      if (element) leftColumn.appendChild(element);
+    });
+    const outcomesList = archerOutcomesContent.querySelector('.collective-archer-outcomes-list');
+    if (outcomesList) rightColumn.appendChild(outcomesList);
+    archerOutcomesGrid.replaceChildren(leftColumn, rightColumn);
+  }
+</script>
+<style>
+  #archer-program .collective-archer-photo {
+    width:100%;
+    margin:0 0 clamp(38px,6vw,76px);
+  }
+  #archer-program .collective-archer-photo img {
+    display:block;
+    width:100%;
+    aspect-ratio:21 / 8;
+    object-fit:cover;
+    filter:brightness(.86) saturate(.86);
+  }
+  #archer-program .collective-archer-photo figcaption {
+    margin-top:10px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  @media(max-width:900px){ #archer-program .collective-archer-photo { margin-bottom:38px; } }
+</style>
+<style>
+  .collective-archer-outcomes { width:min(100% - 48px,var(--max)); margin:0 auto; padding:0 0 clamp(72px,10vw,140px); }
+  .collective-archer-outcomes-grid { display:grid; grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr); min-height:620px; background:#17171b; }
+  .collective-archer-outcomes-visual { min-height:100%; background:url("images/Collective/coaching-conversation.jpg") center / cover; filter:brightness(.84) saturate(.82); }
+  .collective-archer-outcomes-content { padding:clamp(34px,5vw,72px); }
+  .collective-archer-outcomes h2 { max-width:12ch; margin:0; color:var(--paper); font-size:clamp(38px,5vw,68px); line-height:.92; letter-spacing:-.09em; }
+  .collective-archer-outcomes h2 span { color:var(--muted); }
+  .collective-archer-outcomes-intro { max-width:48ch; margin:22px 0 0; color:rgba(244,241,238,.68); font-size:15px; line-height:1.6; }
+  .collective-archer-outcomes-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 34px; margin-top:clamp(44px,6vw,72px); }
+  .collective-archer-outcome { min-width:0; }
+  .collective-archer-outcome-icon { display:grid; width:34px; height:34px; margin-bottom:18px; place-items:center; border:1px solid rgba(244,241,238,.2); border-radius:50%; color:var(--paper); font-size:15px; }
+  .collective-archer-outcome h3 { margin:0; color:var(--paper); font-size:18px; font-weight:400; line-height:1.2; }
+  .collective-archer-outcome p { margin:14px 0 0; color:rgba(244,241,238,.68); font-size:13px; line-height:1.6; }
+  .collective-archer-outcome-note { display:flex; gap:9px; margin:18px 0 0; color:rgba(244,241,238,.46); font-size:11px; line-height:1.5; }
+  .collective-archer-outcome-note::before { color:var(--paper); content:'✦'; }
+  @media(max-width:760px){
+    .collective-archer-outcomes { width:calc(100% - 40px); }
+    .collective-archer-outcomes-grid { grid-template-columns:1fr; min-height:0; }
+    .collective-archer-outcomes-visual { min-height:360px; }
+    .collective-archer-outcomes-content { padding:34px 24px 42px; }
+    .collective-archer-outcomes-list { grid-template-columns:1fr; gap:30px; margin-top:42px; }
+  }
+</style>
+<script>
+  const archerOutcomesAnchor = document.querySelector('#archer-program');
+  if (archerOutcomesAnchor && !document.querySelector('#archer-outcomes')) {
+    const archerOutcomes = document.createElement('section');
+    archerOutcomes.className = 'collective-archer-outcomes';
+    archerOutcomes.id = 'archer-outcomes';
+    archerOutcomes.setAttribute('aria-labelledby', 'archer-outcomes-title');
+    archerOutcomes.innerHTML = '<div class="collective-archer-outcomes-grid"><div class="collective-archer-outcomes-visual" role="img" aria-label="A coaching conversation between two people outdoors"></div><div class="collective-archer-outcomes-content"><p class="collective-kicker">The Archer · What you’ll get</p><h2 id="archer-outcomes-title">The <span>Archer Program</span></h2><p class="collective-archer-outcomes-intro">A grounded coaching journey that gives you the clarity, confidence and practical tools to take your next step with intention.</p><div class="collective-archer-outcomes-list"><article class="collective-archer-outcome"><span class="collective-archer-outcome-icon" aria-hidden="true">◎</span><h3>Clearer direction</h3><p>Understand what matters most and shape a direction that feels aligned with who you are becoming.</p><span class="collective-archer-outcome-note">For moments when you feel stuck, unsure or pulled in too many directions.</span></article><article class="collective-archer-outcome"><span class="collective-archer-outcome-icon" aria-hidden="true">↗</span><h3>Confidence in your choices</h3><p>Build trust in your voice through reflection, honest conversation and supported decision-making.</p><span class="collective-archer-outcome-note">For overthinking, self-doubt or decisions that keep waiting.</span></article><article class="collective-archer-outcome"><span class="collective-archer-outcome-icon" aria-hidden="true">＋</span><h3>Practical momentum</h3><p>Turn insight into realistic actions and keep moving through consistent, manageable progress.</p><span class="collective-archer-outcome-note">For ideas and intentions that are ready to become action.</span></article><article class="collective-archer-outcome"><span class="collective-archer-outcome-icon" aria-hidden="true">✦</span><h3>Purposeful progress</h3><p>Create a personal path that is grounded, sustainable and meaningful to your next chapter.</p><span class="collective-archer-outcome-note">For people ready to take ownership of what comes next.</span></article></div></div></div>';
+    archerOutcomesAnchor.after(archerOutcomes);
+  }
+</script>
+<script>
+  document.querySelector('#archer-program')?.remove();
+  document.querySelector('#archer-fit')?.remove();
+  document.querySelector('#archer-registration')?.remove();
+  document.querySelector('#archer-benefits')?.remove();
+  document.querySelector('.collective-archer-fit')?.remove();
+  document.querySelector('.collective-register')?.remove();
+  document.querySelector('.collective-hero-actions a[href="#archer-program"]')?.setAttribute('href', '#archer-outcomes');
+</script>
+<script>
+  const finalOutcomesGrid = document.querySelector('#archer-outcomes .collective-archer-outcomes-grid');
+  const finalOutcomesContent = finalOutcomesGrid?.querySelector('.collective-archer-outcomes-content');
+  if (finalOutcomesGrid && finalOutcomesContent && !finalOutcomesGrid.querySelector('.collective-archer-outcomes-left')) {
+    const leftColumn = document.createElement('div');
+    const rightColumn = document.createElement('div');
+    leftColumn.className = 'collective-archer-outcomes-left';
+    rightColumn.className = 'collective-archer-outcomes-right';
+    ['.collective-kicker', 'h2', '.collective-archer-outcomes-intro'].forEach((selector) => {
+      const element = finalOutcomesContent.querySelector(selector);
+      if (element) leftColumn.appendChild(element);
+    });
+    const outcomesList = finalOutcomesContent.querySelector('.collective-archer-outcomes-list');
+    if (outcomesList) rightColumn.appendChild(outcomesList);
+    finalOutcomesGrid.replaceChildren(leftColumn, rightColumn);
+  }
+</script>
+<style>
+  .collective-archer-outcomes-grid { background:transparent; }
+  .collective-archer-outcomes-right { padding-right:0; }
+  .collective-archer-outcomes-right .collective-archer-outcomes-list { grid-template-columns:1fr; gap:0; margin-top:0; }
+  .collective-archer-outcome { display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:16px; padding:22px 0; border-top:1px solid var(--line); }
+  .collective-archer-outcome:last-child { border-bottom:1px solid var(--line); }
+  .collective-archer-outcome-icon { grid-column:1; grid-row:1 / span 3; margin:0; }
+  .collective-archer-outcome h3,
+  .collective-archer-outcome p,
+  .collective-archer-outcome-note { grid-column:2; }
+  .collective-archer-outcome p { margin-top:9px; }
+  .collective-archer-outcome-note { margin-top:12px; }
+  @media(max-width:760px){ .collective-archer-outcomes-right { padding-right:24px; } }
+</style>
+<style>
+  .collective-archer-outcomes-grid { display:block; min-height:0; background:transparent; }
+  .collective-archer-outcomes-left { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,8vw,120px); align-items:end; padding:0 0 clamp(38px,6vw,70px); border-bottom:1px solid var(--line); }
+  .collective-archer-outcomes-left .collective-kicker { grid-column:1 / -1; margin-bottom:0; }
+  .collective-archer-outcomes-left h2 { grid-column:1; max-width:10ch; }
+  .collective-archer-outcomes-left .collective-archer-outcomes-intro { grid-column:2; max-width:48ch; margin:0; }
+  .collective-archer-outcomes-right { padding:0; border:0; }
+  .collective-archer-outcomes-right .collective-archer-outcomes-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 34px; margin-top:0; }
+  .collective-archer-outcome { display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:16px; padding:28px 0; border-bottom:1px solid var(--line); counter-increment:archer-outcome; }
+  .collective-archer-outcome::before { grid-column:1; grid-row:1 / span 3; color:var(--muted); content:counter(archer-outcome, decimal-leading-zero); font-size:11px; font-weight:700; letter-spacing:.12em; }
+  .collective-archer-outcome-icon { display:none; }
+  .collective-archer-outcome h3,
+  .collective-archer-outcome p,
+  .collective-archer-outcome-note { grid-column:2; }
+  .collective-archer-outcome h3 { font-size:20px; }
+  .collective-archer-outcome p { margin-top:12px; }
+  .collective-archer-outcome-note { margin-top:16px; }
+  @media(max-width:760px){
+    .collective-archer-outcomes-left { display:block; padding-bottom:34px; }
+    .collective-archer-outcomes-left h2 { max-width:none; margin-top:20px; }
+    .collective-archer-outcomes-left .collective-archer-outcomes-intro { margin-top:24px; }
+    .collective-archer-outcomes-right { padding:0 24px; }
+    .collective-archer-outcomes-right .collective-archer-outcomes-list { grid-template-columns:1fr; }
+  }
+</style>
+<script>
+  document.querySelector('#archer-outcomes')?.remove();
+  document.querySelector('.collective-hero-actions a[href="#archer-outcomes"]')?.remove();
+</script>
+<style>
+  .collective-program-panels,
+  .collective-program-registration { width:min(100% - 48px,var(--max)); margin:0 auto; padding:clamp(72px,10vw,140px) 0; border-top:1px solid var(--line); }
+  .collective-program-panels-heading,
+  .collective-program-registration-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(34px,8vw,120px); align-items:start; }
+  .collective-program-panels h2,
+  .collective-program-registration h2 { max-width:10ch; margin:0; color:var(--paper); font-size:clamp(42px,6vw,82px); line-height:.86; letter-spacing:-.1em; }
+  .collective-program-panels h2 span,
+  .collective-program-registration h2 span { color:var(--muted); }
+  .collective-program-panels-intro { max-width:48ch; margin:0; color:var(--muted); font-size:16px; line-height:1.7; }
+  .collective-program-panels-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:clamp(40px,6vw,70px); }
+  .collective-program-panel { position:relative; display:flex; min-height:340px; flex-direction:column; justify-content:space-between; padding:clamp(26px,4vw,46px); overflow:hidden; border:1px solid var(--line); background:#111; }
+  .collective-program-panel::after { position:absolute; inset:0; background:linear-gradient(135deg,rgba(244,241,238,.08),transparent 42%); content:""; pointer-events:none; }
+  .collective-program-panel > * { position:relative; z-index:1; }
+  .collective-program-panel.catalyst { background:linear-gradient(145deg,#191919,#0b0b0b); }
+  .collective-program-panel-index { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.16em; }
+  .collective-program-panel h3 { max-width:8ch; margin:42px 0 0; color:var(--paper); font-size:clamp(38px,5vw,68px); line-height:.82; letter-spacing:-.1em; }
+  .collective-program-panel p { max-width:32ch; margin:18px 0 0; color:rgba(244,241,238,.68); font-size:14px; line-height:1.6; }
+  .collective-program-panel-link { align-self:flex-start; margin-top:30px; padding:12px 15px; border:1px solid var(--paper); color:var(--paper); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .collective-program-panel-link:hover, .collective-program-panel-link:focus-visible { color:var(--black); background:var(--paper); }
+  .collective-program-registration-copy p { max-width:48ch; margin:22px 0 0; color:var(--muted); font-size:16px; line-height:1.7; }
+  .collective-program-form { display:grid; gap:22px; padding:clamp(24px,4vw,42px); border:1px solid var(--line); background:#111; }
+  .collective-program-form-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; }
+  .collective-program-form label { display:grid; gap:8px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .collective-program-form label:last-child { grid-column:1 / -1; }
+  .collective-program-form input, .collective-program-form select, .collective-program-form textarea { width:100%; border:1px solid rgba(244,241,238,.3); border-radius:0; padding:14px; color:var(--paper); background:#090909; font:inherit; font-size:14px; letter-spacing:0; outline:0; }
+  .collective-program-form textarea { min-height:110px; resize:vertical; }
+  .collective-program-form input:focus, .collective-program-form select:focus, .collective-program-form textarea:focus { border-color:var(--paper); box-shadow:0 0 0 1px var(--paper); }
+  .collective-program-form-consent { display:flex!important; grid-template-columns:none; align-items:flex-start; gap:10px; font-size:12px!important; font-weight:400!important; letter-spacing:0!important; line-height:1.5; text-transform:none!important; }
+  .collective-program-form-consent input { width:16px; height:16px; margin:0; accent-color:var(--paper); }
+  .collective-program-form button { width:max-content; cursor:pointer; }
+  .collective-program-form-status { min-height:1.5em; margin:0; color:var(--paper); font-size:13px; }
+  @media(max-width:760px){
+    .collective-program-panels, .collective-program-registration { width:calc(100% - 40px); }
+    .collective-program-panels-heading, .collective-program-registration-grid { grid-template-columns:1fr; gap:30px; }
+    .collective-program-panels-list { grid-template-columns:1fr; }
+    .collective-program-form-fields { grid-template-columns:1fr; }
+    .collective-program-form label:last-child { grid-column:auto; }
+    .collective-program-form button { width:100%; }
+  }
+</style>
+<script>
+  const pageMain = document.querySelector('main');
+  if (pageMain && !document.querySelector('#program-panels')) {
+    const programs = document.createElement('section');
+    programs.className = 'collective-program-panels';
+    programs.id = 'program-panels';
+    programs.setAttribute('aria-labelledby', 'program-panels-title');
+    programs.innerHTML = '<div class="collective-program-panels-heading"><div><p class="collective-kicker">ARCENI Collective · Programs</p><h2 id="program-panels-title">Our <span>Programs.</span></h2></div><p class="collective-program-panels-intro">Explore two purposeful pathways designed to help you build clarity, confidence and momentum through coaching or collaborative learning.</p></div><div class="collective-program-panels-list"><article class="collective-program-panel archer"><div><span class="collective-program-panel-index">I · ONE-TO-ONE COACHING</span><h3>The Archer</h3><p>A focused coaching journey for clarity, confidence and purposeful progress.</p></div><a class="collective-program-panel-link" href="#program-registration">Enroll in The Archer ↗</a></article><article class="collective-program-panel catalyst"><div><span class="collective-program-panel-index">II · GROUP WORKSHOPS</span><h3>The Catalyst</h3><p>Practical workshops for reflection, shared learning and turning ideas into action.</p></div><a class="collective-program-panel-link" href="#program-registration">Join The Catalyst ↗</a></article></div>';
+    pageMain.appendChild(programs);
+
+    const registration = document.createElement('section');
+    registration.className = 'collective-program-registration';
+    registration.id = 'program-registration';
+    registration.setAttribute('aria-labelledby', 'program-registration-title');
+    registration.innerHTML = '<div class="collective-program-registration-grid"><div class="collective-program-registration-copy"><p class="collective-kicker">ARCENI Collective · Registration</p><h2 id="program-registration-title">Start your <span>next step.</span></h2><p>Tell us a little about yourself and select the program you would like to join. We will follow up with the next steps.</p></div><form class="collective-program-form"><div class="collective-program-form-fields"><label>Full name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Program<select name="program" required><option value="" selected disabled>Choose a program</option><option value="archer">The Archer · One-to-one coaching</option><option value="catalyst">The Catalyst · Group workshops</option></select></label><label>School or organisation<input name="organisation" type="text" autocomplete="organization" placeholder="School, organisation or community"></label><label>What would you like to work on?<textarea name="goals" rows="4" placeholder="Tell us what you are hoping to explore" required></textarea></label></div><label class="collective-program-form-consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about my selected ARCENI Collective program.</span></label><button class="collective-hero-cta" type="submit">Submit registration <span aria-hidden="true">↗</span></button><p class="collective-program-form-status" role="status" aria-live="polite"></p></form></div>';
+    pageMain.appendChild(registration);
+    registration.querySelector('form')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const name = data.get('name');
+      const program = data.get('program') === 'archer' ? 'The Archer' : 'The Catalyst';
+      const status = form.querySelector('.collective-program-form-status');
+      if (status) status.textContent = `Thanks${name ? `, ${name}` : ''}. Your interest in ${program} has been received.`;
+      form.reset();
+    });
+  }
+</script>
+<style>
+  .collective-program-panel.archer { background:linear-gradient(145deg,rgba(8,8,8,.48),rgba(8,8,8,.9)),url("images/Collective/coaching-conversation.jpg") center / cover; }
+  .collective-program-panel.catalyst { background:linear-gradient(145deg,rgba(8,8,8,.48),rgba(8,8,8,.9)),url("images/Collective/wadi-lissa-AZvGpBp925o-unsplash.jpg") center / cover; }
+  .collective-program-panel:hover { background-position:center; }
+</style>
+<style>
+  .collective-program-panels-intro { justify-self:end; text-align:right; }
+  @media(max-width:760px){ .collective-program-panels-intro { justify-self:start; text-align:left; } }
+</style>
+<style>
+  .collective-program-panel-detail { max-width:34ch; margin-top:14px!important; color:rgba(244,241,238,.5)!important; font-size:12px!important; line-height:1.55!important; }
+</style>
+<script>
+  const archerProgramPanel = document.querySelector('.collective-program-panel.archer');
+  const catalystProgramPanel = document.querySelector('.collective-program-panel.catalyst');
+  const addProgramDetail = (panel, description, detail) => {
+    const copy = panel?.querySelector('div');
+    const summary = copy?.querySelector('p');
+    if (!summary) return;
+    summary.textContent = description;
+    if (!copy.querySelector('.collective-program-panel-detail')) {
+      const detailElement = document.createElement('p');
+      detailElement.className = 'collective-program-panel-detail';
+      detailElement.textContent = detail;
+      summary.after(detailElement);
+    }
+  };
+  addProgramDetail(archerProgramPanel, 'A focused one-to-one coaching experience that helps you turn uncertainty into clear direction, build confidence in your decisions and take meaningful action.', 'You’ll work through guided reflection, honest conversation and practical action planning in a focused one-to-one setting.');
+  addProgramDetail(catalystProgramPanel, 'A collaborative workshop series that turns reflection into shared learning, fresh perspective and practical momentum.', 'You’ll explore ideas with others, gain useful tools and leave each session with actions you can carry forward.');
+  document.querySelectorAll('.collective-program-panel-detail').forEach((detail) => detail.remove());
+  document.querySelector('.collective-program-panels-intro')?.remove();
+  const programsTitle = document.querySelector('#program-panels-title');
+  if (programsTitle) programsTitle.textContent = 'Programs.';
+  document.querySelector('.collective-program-panels-heading .collective-kicker')?.remove();
+  const heroActions = document.querySelector('.collective-hero-actions');
+  if (heroActions && !heroActions.querySelector('a[href="#program-panels"]')) {
+    const programsCta = document.createElement('a');
+    programsCta.className = 'collective-hero-cta';
+    programsCta.href = '#program-panels';
+    programsCta.textContent = 'Our programs ↗';
+    heroActions.prepend(programsCta);
+  }
+  document.querySelector('.collective-hero-actions a[href="contact.html"]')?.setAttribute('href', '#program-registration');
+</script>
+<style>
+  .collective-program-panels-heading { grid-template-columns:1fr; }
+  .collective-program-panel { min-height:575px; }
+  @media(max-width:760px){ .collective-program-panel { min-height:575px; } }
+</style>
+<style>
+  .collective-program-panel > div { display:flex; flex-direction:column; align-self:stretch; }
+  .collective-program-panel > div { flex:1; }
+  .collective-program-panel-index { margin-bottom:auto; }
+  .collective-program-panel h3 { margin-top:auto!important; margin-bottom:0!important; }
+  .collective-program-panel p { margin-top:18px!important; }
+  .collective-program-panel { height:575px; }
+  .collective-program-panel > div { min-height:0; }
+  .collective-program-panel.archer p { max-width:42ch; }
+  .collective-program-panel.catalyst p { max-width:42ch; }
+  .collective-program-panel.catalyst h3 { max-width:none; white-space:nowrap; }
+</style>
+<style>
+  @media(min-width:761px) and (max-width:1100px){
+    .collective-nav,
+    .collective-section,
+    .collective-footer,
+    .collective-program-panels,
+    .collective-program-registration { width:min(100% - 8vw,var(--max)); }
+  }
+</style>
 </body>
 </html>
