@@ -93,6 +93,7 @@
     .bball-nav-cta {
       display: inline-flex;
       align-items: center;
+      gap: 10px;
       padding: 11px 14px;
       border: 1px solid rgba(244,241,238,.72);
       color: var(--paper);
@@ -1101,6 +1102,7 @@
     }
     #bball-programs { display: none; }
   </style>
+  <link rel="stylesheet" href="site-footer.css">
 </head>
 <body>
   <main>
@@ -1259,11 +1261,7 @@
       </a>
     </section>
     -->
-    <footer class="bball-footer">
-      <div class="bball-footer-brand">
-        <a href="index.html" aria-label="ARCENI home"><strong>ARCENI</strong></a>
-      </div>
-    </footer>
+    <footer class="bball-footer arceni-site-footer" aria-label="ARCENI copyright"><span>&copy; 2026 ARCENI</span><span>Nairobi &middot; Kenya &middot; Global</span></footer>
   </main>
   <script>
     document.querySelector('.bball-hero-wordmark')?.setAttribute('href', 'index.html');
@@ -1288,9 +1286,23 @@
     }
   </script>
   <script>
+    const basketballNavCta = document.querySelector('.bball-nav-cta');
+    if (basketballNavCta) {
+      basketballNavCta.href = 'index.html';
+      basketballNavCta.innerHTML = 'Back to home <span aria-hidden="true">&rarr;</span>';
+    }
+  </script>
+  <script>
     const basketballNav = document.querySelector('.bball-hero-nav');
     if (basketballNav && !basketballNav.querySelector('.bball-nav-cta')) {
       basketballNav.insertAdjacentHTML('beforeend', '<a class="bball-nav-cta" href="#player-registration">Register interest ↗</a>');
+    }
+  </script>
+  <script>
+    const finalBasketballNavCta = document.querySelector('.bball-nav-cta');
+    if (finalBasketballNavCta) {
+      finalBasketballNavCta.href = 'index.html';
+      finalBasketballNavCta.innerHTML = 'Back to home <span aria-hidden="true">&rarr;</span>';
     }
   </script>
   <script>

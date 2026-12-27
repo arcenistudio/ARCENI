@@ -15,8 +15,9 @@
     .collective-brand { color:var(--paper); font-size:18px; letter-spacing:.18em; }
     .collective-brand sup { font-size:.45em; letter-spacing:0; }
     .collective-nav-cta, .collective-hero-cta, .collective-card-cta { display:inline-flex; align-items:center; justify-content:center; padding:14px 18px; border:1px solid var(--paper); color:var(--black); background:var(--paper); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; transition:background .2s ease,color .2s ease; }
-    .collective-nav-cta { padding:11px 14px; }
-    .collective-nav-cta:hover,.collective-nav-cta:focus-visible,.collective-hero-cta:hover,.collective-hero-cta:focus-visible,.collective-card-cta:hover,.collective-card-cta:focus-visible { color:var(--paper); background:transparent; }
+    .collective-nav-cta { gap:10px; padding:11px 14px; border-color:rgba(244,241,238,.72); color:var(--paper); background:transparent; }
+    .collective-nav-cta:hover,.collective-nav-cta:focus-visible { color:var(--black); background:var(--paper); }
+    .collective-hero-cta:hover,.collective-hero-cta:focus-visible,.collective-card-cta:hover,.collective-card-cta:focus-visible { color:var(--paper); background:transparent; }
     .collective-hero { position:relative; isolation:isolate; display:flex; min-height:min(820px,92vh); align-items:flex-end; overflow:hidden; padding:clamp(90px,12vw,170px) max(24px,4vw) clamp(48px,7vw,90px); }
     .collective-hero::before { position:absolute; z-index:-2; inset:0; background:url("images/Collective/wadi-lissa-AZvGpBp925o-unsplash.jpg") center 58% / cover; content:""; filter:brightness(.82) saturate(.86); transform:scale(1.01); }
     .collective-hero::after { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.08) 72%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 70%); content:""; }
@@ -82,11 +83,12 @@
     .collective-archer-section .collective-card-cta { grid-column:auto; grid-row:auto; }
   }
 </style>
+  <link rel="stylesheet" href="site-footer.css">
 </head>
 <body>
   <header class="collective-nav" aria-label="ARCENI navigation">
     <a class="collective-brand" href="index.html" aria-label="ARCENI home">ARCENI<sup>®</sup></a>
-    <a class="collective-nav-cta" href="contact.html">Contact Us ↗</a>
+    <a class="collective-nav-cta" href="index.html">Back to home <span aria-hidden="true">&rarr;</span></a>
   </header>
   <main>
     <section class="collective-hero" aria-labelledby="collective-title">
@@ -254,7 +256,7 @@
     archerDescription?.after(archerInfo);
     const archerSummary=document.createElement('p');
     archerSummary.className='collective-archer-summary';
-     archerSummary.textContent='A focused one-to-one coaching journey to turn uncertainty into clarity, build confidence in your choices and take purposeful action.';
+     archerSummary.textContent='An immersive coaching experience to turn uncertainty into clarity, build confidence in your choices and take purposeful action.';
     archerInfo.before(archerSummary);
     const archerPhoto=document.createElement('figure');
     archerPhoto.className='collective-archer-photo';
@@ -1093,8 +1095,8 @@
       summary.after(detailElement);
     }
   };
-  addProgramDetail(archerProgramPanel, 'A focused one-to-one coaching experience that helps you turn uncertainty into clear direction, build confidence in your decisions and take meaningful action.', 'You’ll work through guided reflection, honest conversation and practical action planning in a focused one-to-one setting.');
-  addProgramDetail(catalystProgramPanel, 'A collaborative workshop series that turns reflection into shared learning, fresh perspective and practical momentum.', 'You’ll explore ideas with others, gain useful tools and leave each session with actions you can carry forward.');
+  addProgramDetail(archerProgramPanel, 'An immersive coaching experience helping you turn uncertainty into clear direction, build confidence in your decisions and take meaningful action.', 'You’ll work through guided reflection, honest conversation and practical action planning in a focused one-to-one setting.');
+  addProgramDetail(catalystProgramPanel, 'A collaborative workshop series that turns reflection into shared learning, fresh perspective and practical progress.', 'You’ll explore ideas with others, gain useful tools and leave each session with actions you can carry forward.');
   document.querySelectorAll('.collective-program-panel-detail').forEach((detail) => detail.remove());
   document.querySelector('.collective-program-panels-intro')?.remove();
   const programsTitle = document.querySelector('#program-panels-title');
@@ -1135,6 +1137,221 @@
     .collective-program-panels,
     .collective-program-registration { width:min(100% - 8vw,var(--max)); }
   }
+</style>
+<style>
+  .collective-testimonials { width:min(100% - 48px,var(--max)); margin:0 auto; padding:clamp(72px,10vw,140px) 0; border-top:1px solid var(--line); }
+  .collective-testimonials-heading { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(34px,8vw,120px); align-items:end; margin-bottom:clamp(38px,6vw,70px); }
+  .collective-testimonials h2 { max-width:9ch; margin:0; color:var(--paper); font-size:clamp(42px,6vw,82px); line-height:.86; letter-spacing:-.1em; }
+  .collective-testimonials h2 span { color:var(--muted); }
+  .collective-testimonials-intro { max-width:42ch; margin:0; color:var(--muted); font-size:16px; line-height:1.7; }
+  .collective-testimonial-controls { display:flex; gap:8px; margin-top:26px; }
+  .collective-testimonial-control { width:44px; height:44px; border:1px solid rgba(244,241,238,.38); color:var(--paper); background:transparent; font-size:18px; cursor:pointer; transition:background .2s ease,color .2s ease; }
+  .collective-testimonial-control:hover,.collective-testimonial-control:focus-visible { color:var(--black); background:var(--paper); }
+  .collective-testimonial-grid { display:flex; gap:18px; overflow-x:auto; padding-bottom:14px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(244,241,238,.45) transparent; }
+  .collective-testimonial { position:relative; display:grid; flex:0 0 100%; min-height:610px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); overflow:hidden; border:1px solid rgba(244,241,238,.28); background:#111; scroll-snap-align:start; }
+  .collective-testimonial::before { position:absolute; z-index:1; inset:0 50% 0 0; background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.72)); content:""; pointer-events:none; }
+  .collective-testimonial-top { position:relative; z-index:2; grid-column:1; grid-row:1; display:flex; min-height:100%; align-items:flex-end; gap:14px; padding:clamp(22px,3vw,34px); overflow:hidden; }
+  .collective-testimonial img { position:absolute; inset:0; width:100%; height:100%; border-radius:0; object-fit:cover; object-position:center top; filter:grayscale(8%); transition:transform .7s cubic-bezier(.22,1,.36,1); }
+  .collective-testimonial:hover img { transform:scale(1.045); }
+  .collective-testimonial-name { position:relative; z-index:1; display:grid; gap:4px; }
+  .collective-testimonial-name strong { color:var(--paper); font-size:24px; letter-spacing:-.02em; }
+  .collective-testimonial-name small { color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .collective-testimonial blockquote { position:relative; z-index:2; grid-column:2; grid-row:1; align-self:center; margin:0; padding:clamp(28px,5vw,68px); color:var(--paper); font-family:Georgia,serif; font-size:clamp(24px,2.4vw,34px); line-height:1.12; letter-spacing:-.035em; }
+  .collective-testimonial blockquote::before { display:block; margin-bottom:16px; color:var(--muted); content:'“'; font-size:72px; line-height:.5; }
+  .collective-testimonial-index { position:absolute; z-index:2; right:clamp(28px,5vw,68px); bottom:clamp(28px,4vw,46px); color:rgba(244,241,238,.5); font-size:10px; font-weight:700; letter-spacing:.16em; }
+  @media(max-width:760px){ .collective-testimonials { width:calc(100% - 40px); } .collective-testimonials-heading { grid-template-columns:1fr; gap:30px; } .collective-testimonial { flex-basis:calc(100vw - 40px); min-height:580px; grid-template-columns:1fr; grid-template-rows:320px 1fr; } .collective-testimonial::before { inset:0 0 auto; height:320px; } .collective-testimonial-top { grid-column:1; grid-row:1; min-height:0; } .collective-testimonial blockquote { grid-column:1; grid-row:2; padding:30px 24px 82px; } .collective-testimonial-index { right:24px; bottom:26px; } }
+</style>
+<style>
+  .collective-testimonials-heading { padding-bottom:28px; border-bottom:1px solid rgba(244,241,238,.18); }
+  .collective-testimonials .collective-kicker { color:#d1a4ad; }
+  .collective-testimonial-grid { padding-top:4px; scrollbar-color:#d1a4ad transparent; }
+  .collective-testimonial { border:0; box-shadow:0 24px 70px rgba(0,0,0,.28); background:var(--paper); }
+  .collective-testimonial::before { background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.78)); }
+  .collective-testimonial-top { border-right:1px solid rgba(0,0,0,.12); }
+  .collective-testimonial-name strong { font-size:clamp(28px,3vw,42px); line-height:.9; letter-spacing:-.07em; }
+  .collective-testimonial-name small { color:rgba(244,241,238,.75); }
+  .collective-testimonial blockquote { color:var(--black); font-size:clamp(28px,3.2vw,48px); line-height:1.02; letter-spacing:-.055em; }
+  .collective-testimonial blockquote::before { color:#a76f7b; font-size:88px; }
+  .collective-testimonial-index { color:rgba(0,0,0,.48); }
+  @media(max-width:760px){ .collective-testimonial-top { border-right:0; border-bottom:1px solid rgba(0,0,0,.12); } .collective-testimonial blockquote { font-size:clamp(28px,8vw,42px); } }
+</style>
+<style>
+  .collective-testimonials { width:100%; max-width:none; padding:clamp(72px,9vw,120px) max(20px,calc((100% - var(--max)) / 2)); background:var(--paper); color:var(--black); }
+  .collective-testimonials-heading { display:block; max-width:620px; margin:0 auto clamp(38px,6vw,64px); padding:0; border:0; text-align:center; }
+  .collective-testimonials-heading > div:first-child { display:grid; gap:16px; }
+  .collective-testimonials .collective-kicker { margin:0; color:#8c747c; }
+  .collective-testimonials h2 { max-width:none; color:var(--black); font-size:clamp(38px,5vw,62px); line-height:.95; letter-spacing:-.08em; }
+  .collective-testimonials h2 span { color:#8c747c; }
+  .collective-testimonials-heading > div:last-child { display:grid; justify-items:center; gap:18px; }
+  .collective-testimonials-intro { max-width:58ch; color:#68615e; font-size:14px; line-height:1.55; }
+  .collective-testimonial-controls { margin-top:4px; }
+  .collective-testimonial-control { border-color:rgba(0,0,0,.22); color:var(--black); }
+  .collective-testimonial-control:hover,.collective-testimonial-control:focus-visible { color:var(--paper); background:var(--black); }
+  .collective-testimonial-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; overflow:visible; padding:0; }
+  .collective-testimonial-column { display:grid; align-content:start; gap:18px; min-width:0; }
+  .collective-testimonial { display:block; min-height:0; overflow:hidden; border:0; box-shadow:none; background:#f8f7f4; }
+  .collective-testimonial.photo-card { min-height:520px; position:relative; background:#171615; }
+  .collective-testimonial.photo-card .collective-testimonial-top { position:absolute; inset:0; display:block; min-height:0; padding:0; border:0; }
+  .collective-testimonial.photo-card .collective-testimonial-top::after { position:absolute; inset:35% 0 0; background:linear-gradient(180deg,transparent,rgba(0,0,0,.9)); content:""; }
+  .collective-testimonial.photo-card img { position:absolute; inset:0; width:100%; height:100%; border-radius:0; object-fit:cover; object-position:center top; }
+  .collective-testimonial.photo-card .collective-testimonial-name { position:absolute; z-index:2; right:22px; bottom:22px; left:22px; }
+  .collective-testimonial.photo-card .collective-testimonial-name strong { font-size:18px; letter-spacing:-.02em; }
+  .collective-testimonial.photo-card blockquote { position:absolute; z-index:2; right:22px; bottom:78px; left:22px; margin:0; padding:0; color:var(--paper); font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.35; letter-spacing:0; }
+  .collective-testimonial.photo-card blockquote::before { display:none; }
+  .collective-testimonial.quote-card { min-height:240px; display:flex; flex-direction:column; justify-content:space-between; padding:30px 28px 24px; background:#f8f7f4; }
+  .collective-testimonial.quote-card .collective-testimonial-top { position:static; display:flex; min-height:0; align-items:center; gap:12px; padding:0; overflow:visible; border:0; }
+  .collective-testimonial.quote-card img { position:static; width:38px; height:38px; border-radius:50%; object-fit:cover; object-position:center top; filter:none; }
+  .collective-testimonial.quote-card .collective-testimonial-name strong { color:var(--black); font-size:13px; letter-spacing:0; }
+  .collective-testimonial.quote-card .collective-testimonial-name small { color:#68615e; font-size:9px; }
+  .collective-testimonial.quote-card blockquote { margin:22px 0 24px; padding:0; color:var(--black); font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.35; letter-spacing:-.02em; }
+  .collective-testimonial.quote-card blockquote::before { display:block; margin-bottom:12px; color:#8c747c; content:'“'; font-family:Georgia,serif; font-size:48px; line-height:.4; }
+  .collective-testimonial.quote-card .collective-testimonial-index { position:static; color:#68615e; font-size:9px; }
+  .collective-testimonial.photo-card .collective-testimonial-index { display:none; }
+  @media(max-width:760px){ .collective-testimonials { padding-right:20px; padding-left:20px; } .collective-testimonial-grid { grid-template-columns:1fr; } .collective-testimonial-column { gap:18px; } .collective-testimonial.photo-card { min-height:500px; } }
+</style>
+<section class="collective-testimonials" aria-labelledby="collective-testimonials-title">
+  <div class="collective-testimonials-heading">
+    <div>
+      <p class="collective-kicker">The Collective &middot; In their words</p>
+      <h2 id="collective-testimonials-title">Real <span>momentum.</span></h2>
+    </div>
+    <div><p class="collective-testimonials-intro">The work is personal, but no one has to move forward alone. Here is what participants say about finding clarity, confidence and a next step that feels possible.</p></div>
+  </div>
+  <div class="collective-testimonial-grid">
+    <div class="collective-testimonial-column">
+      <article class="collective-testimonial photo-card">
+        <div class="collective-testimonial-top"><img src="images/Basketball/Participants/Alvin.jpg" alt="Portrait of Alvin, ARCENI participant" loading="lazy"><div class="collective-testimonial-name"><strong>Alvin</strong><small>Collective participant</small></div></div>
+        <blockquote>ARCENI helped me slow down, name what mattered and turn it into a plan I could actually begin.</blockquote>
+        <span class="collective-testimonial-index">01 / Participant story</span>
+      </article>
+      <article class="collective-testimonial quote-card">
+        <div class="collective-testimonial-top"><img src="images/Basketball/Participants/Arkena.jpg" alt="Portrait of Arkena, ARCENI participant" loading="lazy"><div class="collective-testimonial-name"><strong>Arkena</strong><small>Collective participant</small></div></div>
+        <blockquote>The process gave me confidence to ask better questions, take ownership and keep moving when the answer was not obvious.</blockquote>
+        <span class="collective-testimonial-index">02 / Participant story</span>
+      </article>
+    </div>
+    <div class="collective-testimonial-column">
+      <article class="collective-testimonial quote-card">
+        <div class="collective-testimonial-top"><img src="images/Basketball/Participants/Lisa.jpg" alt="Portrait of Lisa, ARCENI participant" loading="lazy"><div class="collective-testimonial-name"><strong>Lisa</strong><small>Collective participant</small></div></div>
+        <blockquote>I left with more than motivation. I had a clearer direction and small actions that made the next step feel possible.</blockquote>
+        <span class="collective-testimonial-index">03 / Participant story</span>
+      </article>
+      <article class="collective-testimonial photo-card">
+        <div class="collective-testimonial-top"><img src="images/Collective/IMG_5379.JPG" alt="Collective participant during an ARCENI session" loading="lazy"><div class="collective-testimonial-name"><strong>Participant 04</strong><small>Collective participant</small></div></div>
+        <blockquote>The Collective gave me the space to think clearly, listen honestly and leave with a next step I could own.</blockquote>
+        <span class="collective-testimonial-index">04 / Participant story</span>
+      </article>
+    </div>
+    <div class="collective-testimonial-column">
+      <article class="collective-testimonial photo-card">
+        <div class="collective-testimonial-top"><img src="images/Collective/IMG_5512.JPG" alt="Collective participant at an ARCENI workshop" loading="lazy"><div class="collective-testimonial-name"><strong>Participant 05</strong><small>Collective participant</small></div></div>
+        <blockquote>I found more confidence in my voice and a practical way to turn the idea in my head into action.</blockquote>
+        <span class="collective-testimonial-index">05 / Participant story</span>
+      </article>
+      <article class="collective-testimonial quote-card">
+        <div class="collective-testimonial-top"><img src="images/Basketball/Participants/Alvin.jpg" alt="Portrait of an ARCENI participant" loading="lazy"><div class="collective-testimonial-name"><strong>Participant 06</strong><small>Collective participant</small></div></div>
+        <blockquote>It felt practical from the beginning. I left with less noise, better questions and a direction that felt like mine.</blockquote>
+        <span class="collective-testimonial-index">06 / Participant story</span>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+  const collectiveTestimonials = document.querySelector('.collective-testimonials');
+  const collectiveFooter = document.querySelector('.collective-footer');
+  if (collectiveTestimonials && collectiveFooter) collectiveFooter.before(collectiveTestimonials);
+</script>
+<style>
+  html, body { background:var(--paper); color:var(--black); }
+  .collective-section,
+  .collective-program-panels,
+  .collective-program-registration,
+  .collective-footer { border-color:rgba(0,0,0,.14); }
+  .collective-section h2,
+  .collective-register h2,
+  .collective-program-panels h2,
+  .collective-program-registration h2 { color:var(--black); }
+  .collective-section h2 span,
+  .collective-register h2 span,
+  .collective-program-panels h2 span,
+  .collective-program-registration h2 span { color:#8c747c; }
+  .collective-kicker { color:#8c747c; }
+  .collective-section-copy,
+  .collective-contact p,
+  .collective-register-copy p,
+  .collective-program-registration-copy p,
+  .collective-footer { color:#68615e; }
+</style>
+<style>
+  html, body { background:var(--black); color:var(--paper); }
+  .collective-section,
+  .collective-program-panels,
+  .collective-program-registration,
+  .collective-footer { border-color:var(--line); }
+  .collective-section h2,
+  .collective-register h2,
+  .collective-program-panels h2,
+  .collective-program-registration h2 { color:var(--paper); }
+  .collective-section h2 span,
+  .collective-register h2 span,
+  .collective-program-panels h2 span,
+  .collective-program-registration h2 span { color:var(--muted); }
+  .collective-kicker { color:#8c747c; }
+  .collective-section-copy,
+  .collective-contact p,
+  .collective-register-copy p,
+  .collective-program-registration-copy p,
+  .collective-footer { color:var(--muted); }
+  .collective-testimonials { width:min(100% - 48px,var(--max)); margin:0 auto; padding:clamp(72px,10vw,140px) 0; border-top:1px solid var(--line); background:var(--black); color:var(--paper); }
+  .collective-testimonials-heading { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(34px,8vw,120px); align-items:end; max-width:none; margin:0 0 clamp(38px,6vw,70px); padding:0; border:0; text-align:left; }
+  .collective-testimonials-heading > div:first-child { display:block; }
+  .collective-testimonials h2 { max-width:9ch; color:var(--paper); font-size:clamp(42px,6vw,82px); line-height:.86; letter-spacing:-.1em; }
+  .collective-testimonials h2 span { color:var(--muted); }
+  .collective-testimonials-heading > div:last-child { display:block; }
+  .collective-testimonials-intro { max-width:42ch; color:var(--muted); font-size:16px; line-height:1.7; }
+  .collective-testimonial-controls { display:flex; justify-items:initial; gap:8px; margin-top:26px; }
+  .collective-testimonial-control { border-color:rgba(244,241,238,.38); color:var(--paper); background:transparent; }
+  .collective-testimonial-control:hover,.collective-testimonial-control:focus-visible { color:var(--black); background:var(--paper); }
+  .collective-testimonial-grid { display:flex; gap:18px; overflow-x:auto; padding:0 0 14px; scroll-snap-type:x mandatory; scrollbar-color:rgba(244,241,238,.45) transparent; }
+  .collective-testimonial-column { display:contents; }
+  .collective-testimonial { position:relative; display:grid; flex:0 0 100%; min-height:610px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); overflow:hidden; border:1px solid rgba(244,241,238,.28); box-shadow:none; background:#111; scroll-snap-align:start; }
+  .collective-testimonial-column:nth-child(2) .photo-card,
+  .collective-testimonial-column:nth-child(3) .collective-testimonial { display:none; }
+  .collective-testimonial::before { position:absolute; z-index:1; inset:0 50% 0 0; background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.72)); content:""; pointer-events:none; }
+  .collective-testimonial-top,
+  .collective-testimonial.quote-card .collective-testimonial-top,
+  .collective-testimonial.photo-card .collective-testimonial-top { position:relative; z-index:2; grid-column:1; grid-row:1; display:flex; min-height:100%; align-items:flex-end; gap:14px; padding:clamp(22px,3vw,34px); overflow:hidden; border:0; }
+  .collective-testimonial img,
+  .collective-testimonial.quote-card img,
+  .collective-testimonial.photo-card img { position:absolute; inset:0; width:100%; height:100%; border-radius:0; object-fit:cover; object-position:center top; filter:grayscale(8%); }
+  .collective-testimonial-name strong,
+  .collective-testimonial.quote-card .collective-testimonial-name strong { color:var(--paper); font-size:24px; letter-spacing:-.02em; }
+  .collective-testimonial-name small,
+  .collective-testimonial.quote-card .collective-testimonial-name small { color:var(--muted); font-size:9px; }
+  .collective-testimonial blockquote,
+  .collective-testimonial.quote-card blockquote,
+  .collective-testimonial.photo-card blockquote { position:relative; z-index:2; grid-column:2; grid-row:1; align-self:center; margin:0; padding:clamp(28px,5vw,68px); color:var(--paper); background:#111; font-family:Georgia,serif; font-size:clamp(24px,2.4vw,34px); line-height:1.12; letter-spacing:-.035em; }
+  .collective-testimonial blockquote::before,
+  .collective-testimonial.quote-card blockquote::before { display:block; margin-bottom:16px; color:var(--muted); content:'“'; font-size:72px; line-height:.5; }
+  .collective-testimonial-index,
+  .collective-testimonial.quote-card .collective-testimonial-index { position:absolute; z-index:2; right:clamp(28px,5vw,68px); bottom:clamp(28px,4vw,46px); color:rgba(244,241,238,.5); font-size:10px; font-weight:700; letter-spacing:.16em; }
+  @media(max-width:760px){ .collective-testimonials { width:calc(100% - 40px); padding:64px 0 80px; } .collective-testimonials-heading { grid-template-columns:1fr; gap:30px; } .collective-testimonial { min-height:580px; grid-template-columns:1fr; grid-template-rows:320px 1fr; } .collective-testimonial::before { inset:0 0 auto; height:320px; } .collective-testimonial-top,.collective-testimonial.quote-card .collective-testimonial-top,.collective-testimonial.photo-card .collective-testimonial-top { grid-column:1; grid-row:1; min-height:0; } .collective-testimonial blockquote,.collective-testimonial.quote-card blockquote,.collective-testimonial.photo-card blockquote { grid-column:1; grid-row:2; padding:30px 24px 82px; } .collective-testimonial-index,.collective-testimonial.quote-card .collective-testimonial-index { right:24px; bottom:26px; } }
+</style>
+<script>
+  document.querySelector('.collective-testimonials')?.remove();
+</script>
+<style>
+  .collective-program-registration h2 {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: .86;
+    letter-spacing: -.1em;
+    font-weight: 700;
+    text-transform: none;
+    white-space: normal;
+  }
+  .collective-program-registration h2 span { color: inherit; }
 </style>
 </body>
 </html>
