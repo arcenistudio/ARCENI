@@ -121,17 +121,17 @@
   <header class="welcome-nav" aria-label="ARCENI navigation"><a class="nav-brand" href="welcome.html" aria-label="ARCENI welcome">ARCENI<sup>®</sup></a><nav class="nav-socials" aria-label="Social links"><a href="https://www.instagram.com/thearceni/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://www.youtube.com/@thearceni" target="_blank" rel="noopener" aria-label="YouTube">▻</a><a href="https://www.linkedin.com/company/thearceni/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></nav></header>
   <section class="arceni-section arceni-hero arceni-hero-carousel" id="arceni-hero" aria-label="ARCENI services">
     <div class="arceni-hero-slides">
-      <a class="feature-panel consulting-panel arceni-hero-slide" href="consulting.html" aria-label="Book a Consulting consultation"><div class="feature-panel-content"><span>Move Ideas Forward</span><h2 data-description="Impact-based consultancy supporting mission-driven organizations execute sustainable projects and programs.">Consulting</h2><span class="feature-panel-content-link">Book a Consultation</span></div></a>
       <a class="feature-panel basketball-panel arceni-hero-slide" href="basketball.html" aria-label="Explore ARCENI Basketball"><div class="feature-panel-content"><span>Train With Purpose</span><h2 data-description="Personalized training, holistic development and leadership to gain a competitive edge on and off the court.">The Basketball.</h2><span class="feature-panel-content-link">Join a program ↗</span></div></a>
       <a class="feature-panel collective-panel arceni-hero-slide" href="collective.html" aria-label="Explore ARCENI Collective"><div class="feature-panel-content"><span>Lead to Impact</span><h2 data-description="Coaching and leadership programs for individuals to build self-awareness, confidence in careers and life.">Collective</h2><span class="feature-panel-content-link">Join a Program</span></div></a>
+      <a class="feature-panel consulting-panel arceni-hero-slide" href="consulting.html" aria-label="Explore ARCENI Consulting"><div class="feature-panel-content"><span>Move Ideas Forward</span><h2 data-description="Impact-based consultancy supporting mission-driven organizations execute sustainable projects and programs.">Consulting</h2><span class="feature-panel-content-link">Explore Consulting ↗</span></div></a>
     </div>
     <span class="arceni-hero-status" aria-live="polite">01 / 03</span>
     <div class="arceni-hero-controls" aria-label="Hero carousel controls">
       <button class="arceni-hero-control" type="button" data-hero-prev aria-label="Previous slide">←</button>
       <div class="arceni-hero-dots">
-        <button class="arceni-hero-dot is-active" type="button" data-hero-dot="0" aria-label="Go to Consulting slide" aria-current="true"></button>
-        <button class="arceni-hero-dot" type="button" data-hero-dot="1" aria-label="Go to Basketball slide"></button>
-        <button class="arceni-hero-dot" type="button" data-hero-dot="2" aria-label="Go to Collective slide"></button>
+        <button class="arceni-hero-dot is-active" type="button" data-hero-dot="0" aria-label="Go to Basketball slide" aria-current="true"></button>
+        <button class="arceni-hero-dot" type="button" data-hero-dot="1" aria-label="Go to Collective slide"></button>
+        <button class="arceni-hero-dot" type="button" data-hero-dot="2" aria-label="Go to Consulting slide"></button>
       </div>
       <button class="arceni-hero-control" type="button" data-hero-next aria-label="Next slide">→</button>
     </div>
@@ -147,8 +147,8 @@
     const basketballPanel = document.querySelector('.basketball-panel');
     const collectivePanel = document.querySelector('.collective-panel.arceni-hero-slide');
     const consultingPanel = document.querySelector('.consulting-panel.arceni-hero-slide');
-    [consultingPanel, basketballPanel, collectivePanel].forEach((slide) => slide && heroSlideContainer?.appendChild(slide));
-    consultingPanel?.classList.add('is-active');
+    [basketballPanel, collectivePanel, consultingPanel].forEach((slide) => slide && heroSlideContainer?.appendChild(slide));
+    basketballPanel?.classList.add('is-active');
     const indexNav = document.querySelector('.welcome-nav');
     if (indexNav && !indexNav.querySelector('.index-nav-cta')) {
       indexNav.insertAdjacentHTML('beforeend', '<a class="index-nav-cta" href="consulting.html#consulting-contact">Get in touch ↗</a>');
@@ -196,7 +196,7 @@
     heroCarousel?.addEventListener('mouseleave', startHero);
     heroCarousel?.addEventListener('focusin', stopHero);
     heroCarousel?.addEventListener('focusout', startHero);
-    ['Consulting', 'Basketball', 'Collective'].forEach((title, index) => {
+    ['Basketball', 'Collective', 'Consulting'].forEach((title, index) => {
       const heading = heroSlides[index]?.querySelector('h2');
       if (heading) heading.textContent = title;
     });
